@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Chapter 7 — NWS Data: Warnings, Forecasts, and Official Products – Mastering the Mesonet</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./downloading-data.html" rel="next">
+<link href="./datasets.html" rel="prev">
+<link href="./cover.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4fe068456549985ace168f4cf243164b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-a3ef567bd667b203af851dd14653e938.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4fe068456549985ace168f4cf243164b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-fb6658828b4a503c681649acaf155b6b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ecf30f70ec42f4caa62f9adf73cd2649.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-fb6658828b4a503c681649acaf155b6b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./cover.png" alt="Mastering the Mesonet" class="navbar-logo light-content">
+    <img src="./cover.png" alt="Mastering the Mesonet" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Mastering the Mesonet</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./apps-and-autoplot.html">Part II — Tools and Applications</a></li><li class="breadcrumb-item"><a href="./nws-data.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 7 — NWS Data: Warnings, Forecasts, and Official Products</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Understanding the IEM</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./what-is-the-iem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1 — What Is the IEM?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./station-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 2 — Station Networks: The Foundation of Everything</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./current-conditions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 3 — Current Conditions: What’s Happening Right Now</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Tools and Applications</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps-and-autoplot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 4 — Apps: IEM’s Interactive Tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./areas-topic-portals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 5 — Areas: Topic Portals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datasets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 6 — Datasets: The Full Archive Explained</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nws-data.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 7 — NWS Data: Warnings, Forecasts, and Official Products</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Data Access and Quality</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./downloading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 8 — Downloading Data: Every Portal Explained</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webcams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 9 — Webcams</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 10 — Understanding Data Quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./putting-it-all-together.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 11 — Getting the Most Out of IEM: Putting It All Together</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Back Matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Network Quick Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Complete URL Directory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Autoplot Chart Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — GIS Shapefile Download Reference</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#vtec-the-backbone-of-the-warning-archive" id="toc-vtec-the-backbone-of-the-warning-archive" class="nav-link active" data-scroll-target="#vtec-the-backbone-of-the-warning-archive">VTEC: The Backbone of the Warning Archive</a>
+  <ul class="collapse">
+  <li><a href="#what-the-etn-tells-you" id="toc-what-the-etn-tells-you" class="nav-link" data-scroll-target="#what-the-etn-tells-you">What the ETN Tells You</a></li>
+  <li><a href="#phenomena-and-significance-codes" id="toc-phenomena-and-significance-codes" class="nav-link" data-scroll-target="#phenomena-and-significance-codes">Phenomena and Significance Codes</a></li>
+  </ul></li>
+  <li><a href="#the-vtec-browser" id="toc-the-vtec-browser" class="nav-link" data-scroll-target="#the-vtec-browser">The VTEC Browser</a></li>
+  <li><a href="#warning-search" id="toc-warning-search" class="nav-link" data-scroll-target="#warning-search">Warning Search</a></li>
+  <li><a href="#storm-based-warnings-and-iem-cow" id="toc-storm-based-warnings-and-iem-cow" class="nav-link" data-scroll-target="#storm-based-warnings-and-iem-cow">Storm-Based Warnings and IEM Cow</a></li>
+  <li><a href="#local-storm-reports" id="toc-local-storm-reports" class="nav-link" data-scroll-target="#local-storm-reports">Local Storm Reports</a></li>
+  <li><a href="#the-text-archive" id="toc-the-text-archive" class="nav-link" data-scroll-target="#the-text-archive">The Text Archive</a>
+  <ul class="collapse">
+  <li><a href="#the-afosawips-identifier-system" id="toc-the-afosawips-identifier-system" class="nav-link" data-scroll-target="#the-afosawips-identifier-system">The AFOS/AWIPS Identifier System</a></li>
+  <li><a href="#the-afos-product-finder" id="toc-the-afos-product-finder" class="nav-link" data-scroll-target="#the-afos-product-finder">The AFOS Product Finder</a></li>
+  <li><a href="#area-forecast-discussions" id="toc-area-forecast-discussions" class="nav-link" data-scroll-target="#area-forecast-discussions">Area Forecast Discussions</a></li>
+  <li><a href="#cli-and-cf6-daily-climate-products" id="toc-cli-and-cf6-daily-climate-products" class="nav-link" data-scroll-target="#cli-and-cf6-daily-climate-products">CLI and CF6: Daily Climate Products</a></li>
+  </ul></li>
+  <li><a href="#spc-products" id="toc-spc-products" class="nav-link" data-scroll-target="#spc-products">SPC Products</a></li>
+  <li><a href="#special-weather-statements-and-warning-tags" id="toc-special-weather-statements-and-warning-tags" class="nav-link" data-scroll-target="#special-weather-statements-and-warning-tags">Special Weather Statements and Warning Tags</a></li>
+  <li><a href="#verification-autoplot-charts" id="toc-verification-autoplot-charts" class="nav-link" data-scroll-target="#verification-autoplot-charts">Verification Autoplot Charts</a></li>
+  <li><a href="#river-and-hydrology-products" id="toc-river-and-hydrology-products" class="nav-link" data-scroll-target="#river-and-hydrology-products">River and Hydrology Products</a></li>
+  <li><a href="#what-to-watch-out-for" id="toc-what-to-watch-out-for" class="nav-link" data-scroll-target="#what-to-watch-out-for">What to Watch Out For</a></li>
+  <li><a href="#workflow-3-researching-a-past-warning-event-end-to-end" id="toc-workflow-3-researching-a-past-warning-event-end-to-end" class="nav-link" data-scroll-target="#workflow-3-researching-a-past-warning-event-end-to-end">Workflow 3 — Researching a Past Warning Event End to End</a></li>
+  <li><a href="#key-urls-chapter-7" id="toc-key-urls-chapter-7" class="nav-link" data-scroll-target="#key-urls-chapter-7">Key URLs — Chapter 7</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./apps-and-autoplot.html">Part II — Tools and Applications</a></li><li class="breadcrumb-item"><a href="./nws-data.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 7 — NWS Data: Warnings, Forecasts, and Official Products</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch07" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 7 — NWS Data: Warnings, Forecasts, and Official Products</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Every other chapter in this guide has been about observational data — what the atmosphere actually did, as measured by sensors and reported by observers. This chapter is different. The NWS Data section of the IEM is an archive of decisions: what forecasters thought was happening, what they warned the public about, when they issued those warnings relative to the event, and what language they used to justify the call. That is a fundamentally different kind of record, and it requires a different frame of mind to use effectively.</p>
+<p>The NWS Mainpage at <a href="https://mesonet.agron.iastate.edu/nws/">mesonet.agron.iastate.edu/nws/</a> is the hub for all of it. It is one of the most link-dense pages on the IEM — dozens of individual tools organized by category — and one of the easiest places to feel lost. This chapter works through it systematically, with the deepest treatment reserved for VTEC, which is the structural backbone that makes almost everything else here possible.</p>
+<hr>
+<section id="vtec-the-backbone-of-the-warning-archive" class="level2">
+<h2 class="anchored" data-anchor-id="vtec-the-backbone-of-the-warning-archive">VTEC: The Backbone of the Warning Archive</h2>
+<p>Before touching any individual tool, you need to understand VTEC — not because it is complicated, but because once you do understand it, every warning archive tool on the IEM suddenly makes sense.</p>
+<p>VTEC stands for Valid Time Event Code. It is the structured metadata system the NWS began embedding in its watch, warning, and advisory products in 2005. Before VTEC, a tornado warning was just a text product with a start time and a geographic area. There was no systematic way to track whether that warning was extended, updated, cancelled, or superseded by a new issuance. Post-event analysis required reading each text product manually and reconstructing the timeline by hand.</p>
+<p>VTEC changed that by requiring each significant weather product to carry a machine-parseable code block that encodes everything needed to track the full lifecycle of that event. A typical VTEC string looks like this:</p>
+<pre><code>/O.NEW.KCTP.TO.W.0012.240615T2031Z-240615T2200Z/</code></pre>
+<p>Reading left to right: the <code>/O.</code> indicates this is an operational (not test) product. <code>NEW</code> is the action code — this is a new issuance. <code>KCTP</code> is the four-character WFO identifier (State College, Pennsylvania). <code>TO</code> is the phenomena code — tornado. <code>W</code> is the significance — Warning (as opposed to A for Watch, Y for Advisory, or S for Statement). <code>0012</code> is the Event Tracking Number (ETN) — the twelfth tornado warning issued by CTP in this calendar year. <code>240615T2031Z</code> is the event begin time in UTC, and <code>240615T2200Z</code> is the initial expiration time.</p>
+<p>When forecasters update a warning — to extend its coverage, extend its time, or cancel it before the original expiration — they issue a follow-up product with its own VTEC string using action codes like <code>CON</code> (continued), <code>EXT</code> (extended), <code>CAN</code> (cancelled), or <code>EXP</code> (expired naturally). The IEM tracks all of these and links them together by ETN, giving you the complete lifecycle of every VTEC event in its archive rather than a pile of disconnected text products.</p>
+<section id="what-the-etn-tells-you" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-etn-tells-you">What the ETN Tells You</h3>
+<p>The Event Tracking Number is unique per WFO, per phenomena/significance combination, per calendar year. CTP’s twelfth tornado warning of 2024 is always CTP-TO.W-0012-2024, regardless of which county it covered or which day it was issued. This means ETNs reset on January 1 of each year, which has an important practical implication: when you are searching across a year boundary, you need to specify the year explicitly. A search for “CTP tornado warnings” without a year constraint will return results across all years, and the ETN numbering starts over each time.</p>
+<p>The maximum ETN issued by a WFO in a given year is a rough proxy for event frequency. The IEM has a page at <a href="https://mesonet.agron.iastate.edu/vtec/maxetn.php">/vtec/maxetn.php</a> that shows the highest ETN reached by each WFO each year for any phenomena/significance type. If you want to know whether 2024 was an unusually active tornado warning year for a specific WFO, this is the fastest way to check.</p>
+</section>
+<section id="phenomena-and-significance-codes" class="level3">
+<h3 class="anchored" data-anchor-id="phenomena-and-significance-codes">Phenomena and Significance Codes</h3>
+<p>The phenomena code is always two letters. The most common ones for weather enthusiasts: <code>TO</code> (Tornado), <code>SV</code> (Severe Thunderstorm), <code>FF</code> (Flash Flood), <code>FA</code> (Areal Flood), <code>FL</code> (Flood), <code>WS</code> (Winter Storm), <code>WW</code> (Winter Weather), <code>BZ</code> (Blizzard), <code>IS</code> (Ice Storm), <code>ZR</code> (Freezing Rain), <code>WI</code> (Wind), <code>SC</code> (Small Craft), <code>FW</code> (Fire Weather), <code>HU</code> (Hurricane), <code>TS</code> (Tropical Storm), <code>SS</code> (Storm Surge). The significance codes: <code>W</code> (Warning), <code>A</code> (Watch), <code>Y</code> (Advisory), <code>S</code> (Statement), <code>O</code> (Outlook), <code>N</code> (Synopsis), <code>F</code> (Forecast).</p>
+<p>So <code>SV.A</code> is a Severe Thunderstorm Watch, <code>WS.W</code> is a Winter Storm Warning, <code>FF.W</code> is a Flash Flood Warning, and <code>ZR.Y</code> is a Freezing Rain Advisory. Once you have internalized this two-part structure, every IEM warning search interface becomes immediately legible.</p>
+<hr>
+</section>
+</section>
+<section id="the-vtec-browser" class="level2">
+<h2 class="anchored" data-anchor-id="the-vtec-browser">The VTEC Browser</h2>
+<p><a href="https://mesonet.agron.iastate.edu/vtec/">mesonet.agron.iastate.edu/vtec/</a></p>
+<p>The VTEC Browser is the IEM’s event-level interface to the warning archive. It was substantially rewritten in June 2025, so if you have used it before and things look different, that is why. The interface asks you to select a WFO, a phenomena type, a significance, and a year and event number, then loads a complete event record with six tabs: Help, Event Info, Text Data, Interactive Map, Storm Reports, and List Events.</p>
+<p>The power is in what each tab shows. <strong>Event Info</strong> gives you the structured metadata: issue time, expiration time, the full list of counties/parishes/zones included in the product, the polygon geometry if it is a storm-based warning, and the area in square kilometers. <strong>Text Data</strong> shows you the full raw text of every product associated with that event — the initial issuance and every subsequent update or cancellation in chronological order. <strong>Interactive Map</strong> overlays the warning polygon on an archival radar composite at the time of issuance — the IEM fetches the appropriate NEXRAD mosaic for the event time automatically. <strong>Storm Reports</strong> shows all Local Storm Reports within the warning’s political coverage area (the zone or county), and — for storm-based warnings — also filters the subset of LSRs that fall within the actual warning polygon. <strong>List Events</strong> shows every event of the selected type and year for that WFO, so you can browse and click through the season’s entire record.</p>
+<p>The URL structure for a specific event is clean and bookmarkable: <code>/vtec/YYYY-O-NEW-KWFO-PH-SIG-NNNN</code> where KWFO is the four-character WFO, PH is phenomena, SIG is significance, and NNNN is the zero-padded ETN. For CTP’s twelfth tornado warning of 2024: <code>/vtec/2024-O-NEW-KCTP-TO-W-0012</code>. That URL takes you directly to that event — no navigation required. This makes it easy to construct links to specific events when discussing them on a forum.</p>
+<hr>
+</section>
+<section id="warning-search" class="level2">
+<h2 class="anchored" data-anchor-id="warning-search">Warning Search</h2>
+<p><a href="https://mesonet.agron.iastate.edu/vtec/search.php">mesonet.agron.iastate.edu/vtec/search.php</a></p>
+<p>Where the VTEC Browser navigates event by event, the Warning Search is how you query the archive at scale. You can filter by WFO, phenomena type, significance, date range, and geography — either by selecting a state and county or by clicking a point on the map. Results return a table of matching events with their issue time, expiration, ETN, and area, each row linking directly into the VTEC Browser for that event.</p>
+<p>The geographic point search is particularly powerful for personal-use questions: “how many tornado warnings have covered my town in the last twenty years?” Click your location on the map, set the date range and the phenomena filter, and the IEM returns every VTEC event whose polygon or county/zone coverage included that point. This is the tool to reach for when a forum discussion turns to “how warning-prone is this area” and you want to answer with actual data rather than anecdote.</p>
+<p>The search also supports the reverse question: “show me everything CTP issued in June 2024.” Set the WFO to CTP, leave geography open, set the date range to June 2024, and select all warning types. The result is a complete operational log of that month’s warning activity for that office, sortable by time, type, or area.</p>
+<hr>
+</section>
+<section id="storm-based-warnings-and-iem-cow" class="level2">
+<h2 class="anchored" data-anchor-id="storm-based-warnings-and-iem-cow">Storm-Based Warnings and IEM Cow</h2>
+<p>Before October 1, 2007, NWS warnings were issued for entire counties. A tornado warning for Lancaster County, Pennsylvania covered all 946 square miles of it, regardless of where the storm was actually tracking. On that date, the NWS switched to Storm-Based Warnings (SBW) — polygonal areas drawn to cover the actual storm track, typically much smaller than a county, updated in real time as the storm moves. The IEM archives both the pre-SBW county-based warnings and the post-SBW polygon warnings, and the distinction matters enormously for verification work.</p>
+<p>IEM Cow (Convective Warning Verification) at <a href="https://mesonet.agron.iastate.edu/cow/">mesonet.agron.iastate.edu/cow/</a> is the tool built specifically to work with the SBW polygon archive. Its name is not an acronym — it is just a cow. The tool lets you select a WFO, a date range, and a warning type, and it computes verification statistics by comparing issued warning polygons against Local Storm Reports.</p>
+<p>The core metrics Cow produces: probability of detection (POD, the fraction of LSRs inside a warning polygon), false alarm ratio (FAR, the fraction of warnings with no confirming LSR inside the polygon), and critical success index (CSI, which combines both). It also reports lead time — the median number of minutes between warning issuance and the first confirming LSR — and the area-weighted coverage statistics. These are the same metrics used in published NWS verification studies, so Cow results are directly comparable to the peer-reviewed literature on warning performance.</p>
+<p>A few things to understand about interpreting Cow results. LSRs are the verification ground truth, which means Cow inherits all the limitations of the LSR network: spotter coverage is uneven, nighttime and rural events are underreported, and some event types (particularly wind damage) are systematically under-LSR’d in low-population areas. A high FAR on a rural WFO’s tornado warnings may reflect poor spotter coverage as much as it reflects poor warning skill. Cow is an excellent tool for trend analysis and comparative studies, but interpreting the absolute numbers requires contextual judgment about the LSR network’s completeness in the area being studied.</p>
+<p>Cow works for dates after June 8, 2005, with the SBW polygon verification only meaningful after October 2007 when polygons became the operational standard. For dates before October 2007, the application runs in county-based mode.</p>
+<p>The companion tool IEM Raccoon at <a href="https://mesonet.agron.iastate.edu/raccoon/">mesonet.agron.iastate.edu/raccoon/</a> generates Microsoft PowerPoint presentations of storm-based warning records for a WFO and radar site, useful for training materials or post-event briefings where you want visual documentation of the full warning sequence.</p>
+<hr>
+</section>
+<section id="local-storm-reports" class="level2">
+<h2 class="anchored" data-anchor-id="local-storm-reports">Local Storm Reports</h2>
+<p><a href="https://mesonet.agron.iastate.edu/lsr/">mesonet.agron.iastate.edu/lsr/</a></p>
+<p>Local Storm Reports are the NWS’s real-time field observations of weather impacts: tornado touchdowns and paths, hail size and location, measured or estimated wind gusts, wind damage, flooding, waterspouts, and other significant phenomena. They are issued by WFO meteorologists and their spotter networks throughout an event and archived by the IEM in real time.</p>
+<p>The LSR App at <code>/lsr/</code> lets you query the archive by WFO, date range, event type, magnitude thresholds (minimum hail size, minimum wind speed), and geographic extent. Results display on an interactive map and in a sortable table, with each report showing the reporting source (trained spotter, law enforcement, public, emergency management, etc.), the time, the location, and any magnitude values.</p>
+<p>For archived LSRs as shapefiles — useful for GIS analysis — the download portal is at <a href="https://mesonet.agron.iastate.edu/request/gis/lsrs.phtml">/request/gis/lsrs.phtml</a>, which covers the archive back to 2003. For the past 24 hours, a live shapefile, CSV, and GeoJSON are always available at static URLs in the IEM data directory:</p>
+<ul>
+<li>Shapefile: <code>/data/gis/shape/4326/us/lsr_24hour.zip</code></li>
+<li>CSV: <code>/data/gis/shape/4326/us/lsr_24hour.csv</code></li>
+<li>GeoJSON: <code>/data/gis/shape/4326/us/lsr_24hour.geojson</code></li>
+</ul>
+<p>These files update every five minutes and are the fastest way to get a current snapshot of field reports during an active event.</p>
+<p><strong>What LSRs are not:</strong> they are not a complete record of impacts. They reflect what spotters and observers happened to report, which means sparsely populated areas, events that happen at night, and event types that do not produce easily visible damage are all systematically underrepresented. The IEM’s LSR Snowfall Analysis (Autoplot q=207) is one of the more instructive examples of this gap — the snowfall LSR map for any given winter storm will show dense reporting near population centers and conspicuous holes in rural areas where snowfall may have been just as heavy but no one submitted a report.</p>
+<hr>
+</section>
+<section id="the-text-archive" class="level2">
+<h2 class="anchored" data-anchor-id="the-text-archive">The Text Archive</h2>
+<p><a href="https://mesonet.agron.iastate.edu/nws/text.php">mesonet.agron.iastate.edu/nws/text.php</a></p>
+<p>The IEM archives essentially the full NOAAPORT text product feed — every text product transmitted by the NWS, going back to the mid-2000s for most product types. This includes Area Forecast Discussions (AFDs), Public Information Statements, Special Weather Statements (SPS), CLI daily climate summaries, CF6 monthly climate reports, hydro products, terminal forecasts, and the full body of watch and warning text. If the NWS transmitted it over NOAAPORT, there is a high probability the IEM has it.</p>
+<section id="the-afosawips-identifier-system" class="level3">
+<h3 class="anchored" data-anchor-id="the-afosawips-identifier-system">The AFOS/AWIPS Identifier System</h3>
+<p>Every text product in the archive has an AFOS/AWIPS identifier — a 3 to 6 character code that uniquely identifies the product type and issuing center. The pattern is <code>TTSSSS</code> where the first two or three characters identify the product type and the remaining characters identify the WFO or center. Examples: <code>AFDCTP</code> is the Area Forecast Discussion from State College (CTP). <code>TORDMX</code> is a Tornado Warning from Des Moines (DMX). <code>CFWCTP</code> is a Coastal Flood Watch from CTP. <code>RWRKCI</code> is the Regional Weather Roundup from Kansas City.</p>
+<p>The IEM assigns its own longer internal identifier to each product in the format <code>YYYYmmddHHMM-CCCC-TTAAII-AFOSID</code>, where the timestamp is UTC, CCCC is the issuing center, TTAAII is the WMO header, and AFOSID is the AFOS identifier. You can paste this full identifier directly into the IEM search box and land immediately on that product — useful when someone shares a specific product ID and you want to pull it up quickly.</p>
+</section>
+<section id="the-afos-product-finder" class="level3">
+<h3 class="anchored" data-anchor-id="the-afos-product-finder">The AFOS Product Finder</h3>
+<p>The primary interface for text retrieval is the AFOS Product Finder at <a href="https://mesonet.agron.iastate.edu/wx/afos/">mesonet.agron.iastate.edu/wx/afos/</a>. You enter an AFOS identifier and optionally a date range, and it returns all matching products in reverse chronological order, each one displaying the full raw text. For AFD research — reading what CTP forecasters were thinking during a specific event — this is the tool. Enter <code>AFDCTP</code>, set a date range around the event, and read every AFD issued during the period.</p>
+<p>The bulk retrieval API at <code>/cgi-bin/afos/retrieve.py</code> accepts date-range queries by AWIPS ID and returns the raw text, making it straightforward to collect a full season’s AFDs for text analysis without clicking through hundreds of individual products.</p>
+<p>The List Products by WFO page at <a href="https://mesonet.agron.iastate.edu/wx/afos/list.phtml">/wx/afos/list.phtml</a> shows all products issued by a given WFO on a given date, organized by product type. If you know the date but not which specific products you want, this is the browsable starting point.</p>
+</section>
+<section id="area-forecast-discussions" class="level3">
+<h3 class="anchored" data-anchor-id="area-forecast-discussions">Area Forecast Discussions</h3>
+<p>AFDs deserve special mention because they are arguably the most valuable product in the text archive for weather enthusiasts trying to understand not just what happened but why. The AFD is where the forecaster exposes their reasoning — the synoptic pattern they are tracking, the model guidance they trust and distrust, the mesoscale features they are watching, the uncertainty in the forecast, and the specific thresholds that would trigger a warning or advisory upgrade. Reading AFDs for an event you lived through is the closest thing to sitting in the forecast office with the meteorologist.</p>
+<p>For the Pennsylvania forecast region, CTP’s AFDs at <code>AFDCTP</code> are the primary product. Events that spanned multiple WFO boundaries — a major nor’easter, a line of severe thunderstorms moving east from the Ohio Valley — are illuminated by reading adjacent office AFDs alongside CTP’s: <code>AFDPHI</code> (Mount Holly, NJ), <code>AFDPBZ</code> (Pittsburgh), <code>AFDLWX</code> (Baltimore/Washington), <code>AFDBGM</code> (Binghamton). The AFD record for the most operationally interesting storms in the mid-Atlantic region is one of the richer archives of applied mesoscale reasoning that exists in any publicly accessible form.</p>
+</section>
+<section id="cli-and-cf6-daily-climate-products" class="level3">
+<h3 class="anchored" data-anchor-id="cli-and-cf6-daily-climate-products">CLI and CF6: Daily Climate Products</h3>
+<p>Two text product types are particularly useful for historical climate research. The CLI (Climate Report) is issued daily by each WFO for its primary ASOS stations and summarizes the previous day’s temperature, precipitation, and snowfall against the normal and record values. The IEM parses these and provides interactive tables and maps: the CLI interactive map is at <a href="https://mesonet.agron.iastate.edu/nws/climap.php">/nws/climap.php</a> and the text table at <a href="https://mesonet.agron.iastate.edu/nws/clitable.php">/nws/clitable.php</a>. For any ASOS station that a WFO designates as a climate site, the CLI provides the official daily climate summary including the departure from normal and the record comparison.</p>
+<p>The CF6 (Monthly/Daily Climate Data) is the monthly version, summarizing the calendar month’s climate statistics at each climate site. The IEM parses CF6 products and makes them available in tabular form at <a href="https://mesonet.agron.iastate.edu/nws/cf6table.php">/nws/cf6table.php</a>. For Harrisburg (KMDT), the CF6 archive going back through the IEM’s text product archive gives you the official monthly climate summary — maximum and minimum temperature, heating and cooling degree days, precipitation total and departure, snowfall total — in a consistent format across years.</p>
+<hr>
+</section>
+</section>
+<section id="spc-products" class="level2">
+<h2 class="anchored" data-anchor-id="spc-products">SPC Products</h2>
+<p>The NWS Data section gives substantial coverage to Storm Prediction Center products, and for weather enthusiasts focused on severe weather climatology, these are essential.</p>
+<p><strong>Convective outlooks</strong> are archived in shapefile format at <a href="https://mesonet.agron.iastate.edu/request/gis/spc_outlooks.phtml">/request/gis/spc_outlooks.phtml</a>. The outlook search by point at <a href="https://mesonet.agron.iastate.edu/nws/spc_outlook_search/">/nws/spc_outlook_search/</a> answers the question “when was my location last under a Moderate or High risk?” — which is a surprisingly hard question to answer from any other free source. Set your location, select the outlook category, and the IEM returns every instance going back through the archived record.</p>
+<p><strong>Mesoscale Convective Discussions (MCDs)</strong> are available as shapefiles at <a href="https://mesonet.agron.iastate.edu/request/gis/spc_mcd.phtml">/request/gis/spc_mcd.phtml</a>. MCDs are the products SPC issues when conditions are evolving and they want to flag forecasters and the public ahead of a potential watch. Reading the MCD text alongside the subsequent watch issuance (or non-issuance, when the situation does not materialize) gives you the SPC’s real-time situational awareness for a given event.</p>
+<p><strong>SPC Watches</strong> are archived at <a href="https://mesonet.agron.iastate.edu/request/gis/spc_watch.phtml">/request/gis/spc_watch.phtml</a> and displayed interactively at <a href="https://mesonet.agron.iastate.edu/GIS/apps/rview/watch.phtml">/GIS/apps/rview/watch.phtml</a>. The watch archive includes the polygon geometry, the issue and expiration times, and the watch type (Tornado Watch, Severe Thunderstorm Watch, PDS Watch). A listing of all SPC watches by year with their ETNs is at <a href="https://mesonet.agron.iastate.edu/nws/watches.php">/nws/watches.php</a>, and PDS watches specifically are listed at <a href="https://mesonet.agron.iastate.edu/nws/pds_watches.php">/nws/pds_watches.php</a>.</p>
+<p>The WPC (Weather Prediction Center) has analogous products for the precipitation side of operations. WPC Mesoscale Precipitation Discussions (MPDs) are at <a href="https://mesonet.agron.iastate.edu/request/gis/wpc_mpd.phtml">/request/gis/wpc_mpd.phtml</a>, and the WPC outlook search by point at <a href="https://mesonet.agron.iastate.edu/nws/wpc_outlook_search/">/nws/wpc_outlook_search/</a> answers the equivalent question for excessive rainfall outlooks.</p>
+<hr>
+</section>
+<section id="special-weather-statements-and-warning-tags" class="level2">
+<h2 class="anchored" data-anchor-id="special-weather-statements-and-warning-tags">Special Weather Statements and Warning Tags</h2>
+<p>Two additional tools on the NWS Mainpage that are easy to overlook:</p>
+<p><strong>Special Weather Statement (SPS) search</strong> at <a href="https://mesonet.agron.iastate.edu/nws/sps_search/">/nws/sps_search/</a> lets you find SPSs by point, which is useful because SPSs are not VTEC-coded and therefore not searchable through the main warning archive tools. SPSs cover significant weather that does not meet warning criteria — an approaching squall line, an area of locally dense fog, a wind event that is significant but below advisory thresholds. They often contain the most operationally useful text for understanding borderline events.</p>
+<p><strong>SVR and TOR warning tags</strong> at <a href="https://mesonet.agron.iastate.edu/nws/list_tags.php">/nws/list_tags.php</a> lists the damage indicator and tornado rating tags embedded in Severe Thunderstorm and Tornado Warnings by WFO and year. When the NWS began tagging tornado warnings with the expected maximum EF scale, hail warnings with the maximum expected hail size, and severe thunderstorm warnings with the maximum expected wind speed, the IEM began archiving those tags. This page lets you browse what tags a specific WFO has used, which provides a quick proxy for event severity distribution across years.</p>
+<hr>
+</section>
+<section id="verification-autoplot-charts" class="level2">
+<h2 class="anchored" data-anchor-id="verification-autoplot-charts">Verification Autoplot Charts</h2>
+<p>Several Autoplot charts work directly with the VTEC archive for warning climatology analysis:</p>
+<p><strong>q=44</strong> — Accumulated WFO Watch/Warning/Advisory totals. Plots the cumulative count of a specific warning type by WFO over a season or date range. Useful for comparing how active a particular warning type has been relative to prior years.</p>
+<p><strong>q=52</strong> — Warning Gantt chart. Shows the timeline of all warnings of a given type from a WFO across a season, one row per event, colored by phenomena. The Gantt format makes patterns in warning clustering and seasonal distribution immediately visible.</p>
+<p><strong>q=92</strong> — Days since last VTEC product. A map showing, for each WFO, how many days have elapsed since a specific warning type was last issued. Useful during quiet periods to contextualize how long the current stretch of inactivity is relative to the climatological distribution.</p>
+<p><strong>q=109</strong> — Number of VTEC events by WFO. A choropleth map of warning counts by WFO for any selected type and time period — the fastest way to visualize the geographic distribution of warning activity across the country.</p>
+<p><strong>q=211</strong> — Warning lead time distribution. A histogram of lead times (minutes between issuance and first confirming LSR) for tornado or severe thunderstorm warnings, by WFO and year. This is the visualization most directly connected to the Cow verification statistics.</p>
+<hr>
+</section>
+<section id="river-and-hydrology-products" class="level2">
+<h2 class="anchored" data-anchor-id="river-and-hydrology-products">River and Hydrology Products</h2>
+<p>The NWS Mainpage has a hydrology section that is often overlooked by severe weather-focused users but is valuable during flood events.</p>
+<p>The <strong>River Forecast Point Monitor</strong> at <a href="https://mesonet.agron.iastate.edu/river/">mesonet.agron.iastate.edu/river/</a> summarizes Flood Stage Forecasts (FLS statements) by river and by WFO or state. It provides a tabular view of all river forecast points, their current stage versus action/flood/major/record stage, and the trend. For a flooding event, this is the IEM equivalent of the NWS’s Advanced Hydrologic Prediction Service (AHPS) viewer — organized differently but drawing from the same FLS product archive.</p>
+<p><strong>HML (Hydrometric Message Language) data</strong> is available as archived processed products at <a href="https://mesonet.agron.iastate.edu/request/hml.php">/request/hml.php</a>, giving you the numeric river forecast data behind the FLS text products. Autoplot q=160 renders these as interactive plots of forecasted versus observed stage at any river forecast point — the same view the hydrologist at the WFO is looking at when they issue a flood statement.</p>
+<hr>
+</section>
+<section id="what-to-watch-out-for" class="level2">
+<h2 class="anchored" data-anchor-id="what-to-watch-out-for">What to Watch Out For</h2>
+<p><strong>Pre-2005 warnings lack VTEC.</strong> The NWS began operational VTEC in 2005. Products before that date are in the text archive but have no structured VTEC metadata, meaning the Browser and Cow tools do not work with them. For historical warning research before 2005, you are working with raw text files and NCEI’s Storm Events Database, not IEM’s structured tools.</p>
+<p><strong>Pre-2007 polygon geometry.</strong> Storm-Based Warning polygons became operational in October 2007. Before that date, even post-VTEC warnings are county-based, and the polygon geometry in the VTEC Browser will show the county boundary rather than a storm-tracking polygon. Cow treats this correctly — it runs in county mode for pre-October 2007 dates automatically — but be aware of the shift when working across that boundary.</p>
+<p><strong>ETN resets and year-boundary searches.</strong> As noted above, ETNs reset on January 1. A search that spans December into January will return warning events with ETNs that restart at 1 in the new year. This is expected behavior, not a data error, but it can confuse automated analysis if you are not handling it explicitly.</p>
+<p><strong>LSR incompleteness as a verification floor.</strong> Because Cow and the VTEC Browser both use LSRs as the ground truth for verification, every caveat about LSR completeness applies to all derived statistics. An unusually high FAR for a specific WFO or year may reflect poor spotter coverage as much as poor warning accuracy. Context always matters.</p>
+<p><strong>The text archive has product type gaps.</strong> Not every product type has been archived continuously since 2005. Some product categories have gaps, particularly for the period 2005–2008 during the IEM’s early text archiving work. If you cannot find a specific product that you know was issued, check the IEM news archive for notes about that product type’s ingestion history.</p>
+<hr>
+<hr>
+</section>
+<section id="workflow-3-researching-a-past-warning-event-end-to-end" class="level2">
+<h2 class="anchored" data-anchor-id="workflow-3-researching-a-past-warning-event-end-to-end">Workflow 3 — Researching a Past Warning Event End to End</h2>
+<p><strong>The question:</strong> On a specific date, a Tornado Warning was issued for Dauphin County, Pennsylvania. What was the lead time? What did the polygon look like? Were there any storm reports? What did the warning text say?</p>
+<p><strong>Start here:</strong> <a href="https://mesonet.agron.iastate.edu/vtec/search.php">https://mesonet.agron.iastate.edu/vtec/search.php</a></p>
+<p>The VTEC search page lets you find NWS warnings by county or by geographic point, filtered by phenomena type and date range. To find a Tornado Warning for Dauphin County, PA: select Pennsylvania from the state menu, select Dauphin County from the county menu, set the phenomena to Tornado Warning (TO.W), and set your date range. Submit.</p>
+<p>The results table shows every Tornado Warning that touched Dauphin County within your date range — each row shows the issuing WFO (PHI or CTP for central Pennsylvania), the event date, the VTEC Event Tracking Number (ETN), the issuance time, the expiration time, and whether it was a storm-based warning with a polygon. Click the event link to go to the individual event page.</p>
+<p>The event page is where the full picture assembles. At the top you get the warning metadata: issue time, expire time, phenomena and significance codes, WFO, ETN. Below that is the storm-based warning polygon rendered on a map, showing exactly what area was under the warning. Below the map is the raw NWS text product — the warning as it was originally transmitted, in full, with the original VTEC line intact.</p>
+<p>From the event page, two additional tools are one click away. The IEM Cow link (at <a href="https://mesonet.agron.iastate.edu/cow/">https://mesonet.agron.iastate.edu/cow/</a>) provides verification statistics for that warning — whether a storm report fell within the polygon, what the lead time was to any confirmed tornado, and how the warning’s performance compares to the WFO’s averages. The Local Storm Reports link takes you to all LSRs within a user-specified buffer radius of the warning polygon around the time of the event, giving you the observed tornado touchdowns, hail reports, or wind damage reports that the warning was issued for.</p>
+<p>One important constraint to know before you start: the IEM VTEC archive has no known gaps since November 12, 2005. Before that date, coverage depends on what was available for retroactive assignment. Tornado and Severe Thunderstorm Warnings before 2005 are partially present — IEM retroactively assigned VTEC identifiers using available data — but the completeness of pre-2005 warning events is variable and should not be assumed complete for any specific event.</p>
+<hr>
+</section>
+<section id="key-urls-chapter-7" class="level2">
+<h2 class="anchored" data-anchor-id="key-urls-chapter-7">Key URLs — Chapter 7</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Page</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NWS Mainpage</td>
+<td><a href="https://mesonet.agron.iastate.edu/nws/">mesonet.agron.iastate.edu/nws/</a></td>
+</tr>
+<tr class="even">
+<td>VTEC Browser</td>
+<td><a href="https://mesonet.agron.iastate.edu/vtec/">mesonet.agron.iastate.edu/vtec/</a></td>
+</tr>
+<tr class="odd">
+<td>Warning Search by Point/County</td>
+<td><a href="https://mesonet.agron.iastate.edu/vtec/search.php">mesonet.agron.iastate.edu/vtec/search.php</a></td>
+</tr>
+<tr class="even">
+<td>IEM Cow (SBW Verification)</td>
+<td><a href="https://mesonet.agron.iastate.edu/cow/">mesonet.agron.iastate.edu/cow/</a></td>
+</tr>
+<tr class="odd">
+<td>IEM Raccoon (SBW PowerPoints)</td>
+<td><a href="https://mesonet.agron.iastate.edu/raccoon/">mesonet.agron.iastate.edu/raccoon/</a></td>
+</tr>
+<tr class="even">
+<td>Local Storm Report App</td>
+<td><a href="https://mesonet.agron.iastate.edu/lsr/">mesonet.agron.iastate.edu/lsr/</a></td>
+</tr>
+<tr class="odd">
+<td>LSR Archive Download</td>
+<td><a href="https://mesonet.agron.iastate.edu/request/gis/lsrs.phtml">mesonet.agron.iastate.edu/request/gis/lsrs.phtml</a></td>
+</tr>
+<tr class="even">
+<td>Text Archives Mainpage</td>
+<td><a href="https://mesonet.agron.iastate.edu/nws/text.php">mesonet.agron.iastate.edu/nws/text.php</a></td>
+</tr>
+<tr class="odd">
+<td>AFOS Product Finder</td>
+<td><a href="https://mesonet.agron.iastate.edu/wx/afos/">mesonet.agron.iastate.edu/wx/afos/</a></td>
+</tr>
+<tr class="even">
+<td>Products by WFO by Date</td>
+<td><a href="https://mesonet.agron.iastate.edu/wx/afos/list.phtml">mesonet.agron.iastate.edu/wx/afos/list.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>AFOS Bulk Retrieve API</td>
+<td><a href="https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?help">mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?help</a></td>
+</tr>
+<tr class="even">
+<td>CLI Interactive Map</td>
+<td><a href="https://mesonet.agron.iastate.edu/nws/climap.php">mesonet.agron.iastate.edu/nws/climap.php</a></td>
+</tr>
+<tr class="odd">
+<td>CF6 Monthly Climate Table</td>
+<td><a href="https://mesonet.agron.iastate.edu/nws/cf6table.php">mesonet.agron.iastate.edu/nws/cf6table.php</a></td>
+</tr>
+<tr class="even">
+<td>SPC Outlook Search by Point</td>
+<td><a href="https://mesonet.agron.iastate.edu/nws/spc_outlook_search/">mesonet.agron.iastate.edu/nws/spc_outlook_search/</a></td>
+</tr>
+<tr class="odd">
+<td>SPC Outlook / MCD Shapefile</td>
+<td><a href="https://mesonet.agron.iastate.edu/request/gis/spc_outlooks.phtml">mesonet.agron.iastate.edu/request/gis/spc_outlooks.phtml</a></td>
+</tr>
+<tr class="even">
+<td>SPC Watch Shapefile</td>
+<td><a href="https://mesonet.agron.iastate.edu/request/gis/spc_watch.phtml">mesonet.agron.iastate.edu/request/gis/spc_watch.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>SPC Watches by Year</td>
+<td><a href="https://mesonet.agron.iastate.edu/nws/watches.php">mesonet.agron.iastate.edu/nws/watches.php</a></td>
+</tr>
+<tr class="even">
+<td>SPC PDS Watch Listing</td>
+<td><a href="https://mesonet.agron.iastate.edu/nws/pds_watches.php">mesonet.agron.iastate.edu/nws/pds_watches.php</a></td>
+</tr>
+<tr class="odd">
+<td>SPC MCD Shapefile</td>
+<td><a href="https://mesonet.agron.iastate.edu/request/gis/spc_mcd.phtml">mesonet.agron.iastate.edu/request/gis/spc_mcd.phtml</a></td>
+</tr>
+<tr class="even">
+<td>WPC MPD Shapefile</td>
+<td><a href="https://mesonet.agron.iastate.edu/request/gis/wpc_mpd.phtml">mesonet.agron.iastate.edu/request/gis/wpc_mpd.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>WPC Outlook Search by Point</td>
+<td><a href="https://mesonet.agron.iastate.edu/nws/wpc_outlook_search/">mesonet.agron.iastate.edu/nws/wpc_outlook_search/</a></td>
+</tr>
+<tr class="even">
+<td>SPS Search by Point</td>
+<td><a href="https://mesonet.agron.iastate.edu/nws/sps_search/">mesonet.agron.iastate.edu/nws/sps_search/</a></td>
+</tr>
+<tr class="odd">
+<td>SVR/TOR Warning Tags by WFO</td>
+<td><a href="https://mesonet.agron.iastate.edu/nws/list_tags.php">mesonet.agron.iastate.edu/nws/list_tags.php</a></td>
+</tr>
+<tr class="even">
+<td>Max ETN by WFO by Year</td>
+<td><a href="https://mesonet.agron.iastate.edu/vtec/maxetn.php">mesonet.agron.iastate.edu/vtec/maxetn.php</a></td>
+</tr>
+<tr class="odd">
+<td>VTEC Events by Year Table</td>
+<td><a href="https://mesonet.agron.iastate.edu/vtec/yearly_counts.php">mesonet.agron.iastate.edu/vtec/yearly_counts.php</a></td>
+</tr>
+<tr class="even">
+<td>Tornado/FF Emergency Listing</td>
+<td><a href="https://mesonet.agron.iastate.edu/vtec/emergencies.php">mesonet.agron.iastate.edu/vtec/emergencies.php</a></td>
+</tr>
+<tr class="odd">
+<td>PDS Warning Listing</td>
+<td><a href="https://mesonet.agron.iastate.edu/vtec/pds.php">mesonet.agron.iastate.edu/vtec/pds.php</a></td>
+</tr>
+<tr class="even">
+<td>Warning Polygons (current WWA)</td>
+<td><a href="https://mesonet.agron.iastate.edu/request/gis/watchwarn.phtml">mesonet.agron.iastate.edu/request/gis/watchwarn.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>River Forecast Monitor</td>
+<td><a href="https://mesonet.agron.iastate.edu/river/">mesonet.agron.iastate.edu/river/</a></td>
+</tr>
+<tr class="even">
+<td>HML Data Download</td>
+<td><a href="https://mesonet.agron.iastate.edu/request/hml.php">mesonet.agron.iastate.edu/request/hml.php</a></td>
+</tr>
+<tr class="odd">
+<td>HML Forecast/Obs Plot (q=160)</td>
+<td><a href="https://mesonet.agron.iastate.edu/plotting/auto/?q=160">mesonet.agron.iastate.edu/plotting/auto/?q=160</a></td>
+</tr>
+<tr class="even">
+<td>Autoplot — Warning Gantt (q=52)</td>
+<td><a href="https://mesonet.agron.iastate.edu/plotting/auto/?q=52">mesonet.agron.iastate.edu/plotting/auto/?q=52</a></td>
+</tr>
+<tr class="odd">
+<td>Autoplot — VTEC Counts Map (q=109)</td>
+<td><a href="https://mesonet.agron.iastate.edu/plotting/auto/?q=109">mesonet.agron.iastate.edu/plotting/auto/?q=109</a></td>
+</tr>
+<tr class="even">
+<td>Autoplot — Days Since WWA (q=92)</td>
+<td><a href="https://mesonet.agron.iastate.edu/plotting/auto/?q=92">mesonet.agron.iastate.edu/plotting/auto/?q=92</a></td>
+</tr>
+<tr class="odd">
+<td>Autoplot — Accumulated WWA (q=44)</td>
+<td><a href="https://mesonet.agron.iastate.edu/plotting/auto/?q=44">mesonet.agron.iastate.edu/plotting/auto/?q=44</a></td>
+</tr>
+</tbody>
+</table>
+<hr>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./datasets.html" class="pagination-link" aria-label="Chapter 6 — Datasets: The Full Archive Explained">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 6 — Datasets: The Full Archive Explained</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./downloading-data.html" class="pagination-link" aria-label="Chapter 8 — Downloading Data: Every Portal Explained">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 8 — Downloading Data: Every Portal Explained</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><em>Mastering the Mesonet</em> by Jonathan Sailor</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Chapter 1 — What Is the IEM? – Mastering the Mesonet</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./station-networks.html" rel="next">
+<link href="./introduction.html" rel="prev">
+<link href="./cover.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4fe068456549985ace168f4cf243164b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-a3ef567bd667b203af851dd14653e938.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4fe068456549985ace168f4cf243164b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-fb6658828b4a503c681649acaf155b6b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ecf30f70ec42f4caa62f9adf73cd2649.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-fb6658828b4a503c681649acaf155b6b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./cover.png" alt="Mastering the Mesonet" class="navbar-logo light-content">
+    <img src="./cover.png" alt="Mastering the Mesonet" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Mastering the Mesonet</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./what-is-the-iem.html">Part I — Understanding the IEM</a></li><li class="breadcrumb-item"><a href="./what-is-the-iem.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1 — What Is the IEM?</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Understanding the IEM</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./what-is-the-iem.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1 — What Is the IEM?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./station-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 2 — Station Networks: The Foundation of Everything</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./current-conditions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 3 — Current Conditions: What’s Happening Right Now</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Tools and Applications</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps-and-autoplot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 4 — Apps: IEM’s Interactive Tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./areas-topic-portals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 5 — Areas: Topic Portals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datasets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 6 — Datasets: The Full Archive Explained</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nws-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 7 — NWS Data: Warnings, Forecasts, and Official Products</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Data Access and Quality</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./downloading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 8 — Downloading Data: Every Portal Explained</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webcams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 9 — Webcams</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 10 — Understanding Data Quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./putting-it-all-together.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 11 — Getting the Most Out of IEM: Putting It All Together</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Back Matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Network Quick Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Complete URL Directory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Autoplot Chart Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — GIS Shapefile Download Reference</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-short-version" id="toc-the-short-version" class="nav-link active" data-scroll-target="#the-short-version">The Short Version</a></li>
+  <li><a href="#where-it-came-from" id="toc-where-it-came-from" class="nav-link" data-scroll-target="#where-it-came-from">Where It Came From</a></li>
+  <li><a href="#what-mesonet-means" id="toc-what-mesonet-means" class="nav-link" data-scroll-target="#what-mesonet-means">What “Mesonet” Means</a></li>
+  <li><a href="#the-homepage" id="toc-the-homepage" class="nav-link" data-scroll-target="#the-homepage">The Homepage</a></li>
+  <li><a href="#the-navigation-structure" id="toc-the-navigation-structure" class="nav-link" data-scroll-target="#the-navigation-structure">The Navigation Structure</a></li>
+  <li><a href="#the-daily-feature-archive" id="toc-the-daily-feature-archive" class="nav-link" data-scroll-target="#the-daily-feature-archive">The Daily Feature Archive</a></li>
+  <li><a href="#what-the-iem-is-not" id="toc-what-the-iem-is-not" class="nav-link" data-scroll-target="#what-the-iem-is-not">What the IEM Is Not</a></li>
+  <li><a href="#a-note-on-the-unofficial-label" id="toc-a-note-on-the-unofficial-label" class="nav-link" data-scroll-target="#a-note-on-the-unofficial-label">A Note on the “Unofficial” Label</a></li>
+  <li><a href="#key-urls-chapter-1" id="toc-key-urls-chapter-1" class="nav-link" data-scroll-target="#key-urls-chapter-1">Key URLs — Chapter 1</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./what-is-the-iem.html">Part I — Understanding the IEM</a></li><li class="breadcrumb-item"><a href="./what-is-the-iem.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1 — What Is the IEM?</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch01" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1 — What Is the IEM?</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-short-version" class="level2">
+<h2 class="anchored" data-anchor-id="the-short-version">The Short Version</h2>
+<p>The Iowa Environmental Mesonet is a free, public weather and climate data platform operated by Iowa State University. It ingests data from dozens of observing networks, archives it, and makes it available through a collection of web applications, download portals, and data services. The archive goes back in some cases to the 1800s. The tools range from simple current-conditions displays to sophisticated charting systems with hundreds of configurable parameters. It is free to use for any lawful purpose, including commercial use.</p>
+<p>That is the functional description. The more interesting question is how something like this came to exist at a land-grant university in Iowa — and why understanding that history helps you use the site better.</p>
+</section>
+<section id="where-it-came-from" class="level2">
+<h2 class="anchored" data-anchor-id="where-it-came-from">Where It Came From</h2>
+<p>The IEM grew out of the Iowa Environmental Mesonet project, which began in the 1990s as an effort to collect data from a variety of observing networks in Iowa and make them available in a unified form. At the time, weather data from different networks — airport ASOS stations, NWS cooperative observers, agricultural weather stations — lived in separate systems that did not talk to each other. The IEM was built to aggregate them.</p>
+<p>Over time, the project expanded well beyond Iowa. The network coverage now includes stations across the entire contiguous United States and internationally. The tools evolved from simple data displays into a full research and analysis platform. The Daily Feature — a chart or analysis published almost every day since February 2002 — became a kind of running meteorological journal that demonstrates what the data can show when you ask it the right questions.</p>
+<p>The key figure throughout this history has been Daryl Herzmann, a developer at Iowa State who has been the primary architect and maintainer of the IEM for over two decades. His name appears on the contact page, his GitHub repository contains the source code for the entire site (it is open source), and his Twitter handle is linked from the footer. This is not a faceless institutional project — it is one person’s life work, supported by Iowa State’s infrastructure and a small team of collaborators. Understanding that helps explain both the remarkable depth of the system and the occasional rough edges that come with a project of this scale maintained by a small team.</p>
+</section>
+<section id="what-mesonet-means" class="level2">
+<h2 class="anchored" data-anchor-id="what-mesonet-means">What “Mesonet” Means</h2>
+<p>A mesonet — short for mesoscale network — is a network of weather stations designed to observe atmospheric conditions at a scale smaller than the traditional synoptic weather observation network but larger than a single point. The classic example is the Oklahoma Mesonet, a statewide network of automated stations spaced roughly 30 kilometers apart, designed to capture the mesoscale variability in temperature, humidity, and wind that drives severe weather in that region.</p>
+<p>The IEM is not itself a physical observing network in that sense — it does not own and operate a set of weather stations across Iowa. What it does is aggregate data from observing networks that do exist: the ASOS airports, the NWS cooperative observers, the Iowa State agricultural weather network, river gauges, roadway sensors, and many others. The “mesonet” in the name reflects the original ambition to build an integrated view of environmental conditions across the state at mesoscale resolution. It has since grown into something considerably larger.</p>
+</section>
+<section id="the-homepage" class="level2">
+<h2 class="anchored" data-anchor-id="the-homepage">The Homepage</h2>
+<p>When you navigate to <a href="https://mesonet.agron.iastate.edu/">mesonet.agron.iastate.edu</a>, the homepage has a specific structure that is worth understanding because it reveals how the IEM thinks about its own audience.</p>
+<p>At the top is a red navigation bar with a search box and a hamburger menu. The search box accepts natural-language queries in a specific format — the placeholder text shows <code>'DSM' 'autoplot 100'</code> as an example, which means you can search for a station ID, an application name, or a combination. It is a useful shortcut once you know what you are looking for.</p>
+<p>Below the header, three audience buttons appear: <strong>Ag Weather</strong>, <strong>NWS Users</strong>, and <strong>Researchers</strong>. These are portal buttons that take you to curated entry points for each audience. Ag Weather leads to the agricultural weather and climate information pages. NWS Users leads to the NWS data mainpage. Researchers leads to the archive mainpage. If you are a weather enthusiast coming to the IEM for the first time, none of these three buttons is exactly right for you — the closest is probably Researchers, because you want the archive and the analytical tools. But do not get too attached to these portal labels. They reflect the IEM’s primary funding audiences and do not define the limits of what the site can do for someone with a general weather interest.</p>
+<p>The center of the homepage is dominated by the <strong>IEM Daily Feature</strong> — a chart and short explanation published most days, tied to whatever is happening meteorologically. On the day this guide was verified, the feature covered an all-time March temperature record set at Cedar Rapids, with a chart showing the monthly maximum temperature records by month for that station. Below the current feature is a list of previous years’ features for the same calendar date, going back to 2002. This is one of the most underrated features of the entire site: you can see what the IEM was tracking on this exact date in every year going back over two decades, which gives you an immediate sense of what the tools can produce and what kinds of questions they answer.</p>
+<p>The right column of the homepage has two sections worth noting. The <strong>Most Popular</strong> sidebar lists the seven most-accessed applications on the site at any given time — currently Automated Data Plotting, Climodat Reports, Iowa Mesonet Plot, IEM One (RADAR + Warnings), IEM GIS Rainfall, Sortable Currents, and Winter Storms of 2025–2026. This is a real-time list and changes with the season and with whatever weather is happening. It is a reasonable proxy for “what do most users actually come here for.”</p>
+<p>The <strong>Current Website Performance</strong> panel is a small but revealing feature. It shows live bandwidth usage and request rates. When this guide was verified, the IEM was handling 2,259 requests per second across the entire site and 224 requests per second specifically to the API and data services, with 100% API success rate. On a busy weather day — a significant severe weather outbreak, a record-breaking heat event — these numbers spike considerably. The fact that this performance data is displayed publicly on the homepage is characteristic of the IEM’s general transparency about its own operations.</p>
+<p>At the bottom of the homepage, three map widgets show current soil temperatures (from the Iowa State soil moisture network), a current precipitation analysis, and a current surface observation plot. These are live products that update automatically and give you a quick read on current conditions across the Midwest.</p>
+</section>
+<section id="the-navigation-structure" class="level2">
+<h2 class="anchored" data-anchor-id="the-navigation-structure">The Navigation Structure</h2>
+<p>The main navigation menu — accessible via the hamburger icon in the top right corner on mobile, or expanded on desktop — contains eight top-level categories: <strong>Apps</strong>, <strong>Areas</strong>, <strong>Datasets</strong>, <strong>Info</strong>, <strong>Networks</strong>, <strong>NWS Data</strong>, <strong>Services</strong>, and <strong>Webcams</strong>. Each has a dropdown with subcategories.</p>
+<p>Understanding the distinction between these eight categories is the first step to using the site efficiently, because the names are not always intuitive:</p>
+<p><strong>Apps</strong> contains interactive web applications — things you use in a browser to produce charts, displays, and analyses. Automated Data Plotting (Autoplot) lives here, as do Climodat, IEM Explorer, the Time Machine, and Wind Roses.</p>
+<p><strong>Areas</strong> contains topic-based portals that aggregate content by subject rather than by tool type. The Climate Mainpage, Severe Weather Mainpage, GIS Mainpage, and Drought Monitor all live here. Think of Areas as the “I want to browse by topic” menu.</p>
+<p><strong>Datasets</strong> contains entry points to the major data archives — Daily Climatology, Daily Observations, IEM Reanalysis, Model Output Statistics, the NEXRAD Mosaic, and others. If you know what kind of data you want and want to go directly to it, start here.</p>
+<p><strong>Info</strong> contains documentation, news, quality control information, the station metadata lookup, the variables reference, and the past Daily Features archive. This is the section that explains how the site works.</p>
+<p><strong>Networks</strong> contains the observing network pages — ASOS airports, COOP stations, CoCoRaHS, DCP/HADS river gauges, RWIS roadway stations, and others. If you want to browse stations within a network or understand what a specific network measures, start here.</p>
+<p><strong>NWS Data</strong> contains everything related to National Weather Service operational products — warnings, watches, advisories, local storm reports, text products, SPC outlooks, and the VTEC browser. This is one of the deepest sections on the site and gets its own full chapter.</p>
+<p><strong>Services</strong> contains the technical access points — the API, bulk data download portals, Gibson Ridge placefiles, OGC webservices, and the LDM data feed. This is where you go when you want data programmatically rather than through a web interface.</p>
+<p><strong>Webcams</strong> contains the camera viewer, time-lapse tools, and the cool lapses archive.</p>
+<p>One important caveat: the navigation menu is not a complete map of the site. A number of useful pages exist at direct URLs that do not appear in any menu. These include <a href="https://mesonet.agron.iastate.edu/one/">IEM One</a> (a combined RADAR and warnings view), <a href="https://mesonet.agron.iastate.edu/my/current.phtml">Sortable Currents</a> (a real-time cross-network observation table), and the <a href="https://mesonet.agron.iastate.edu/archive/">full archive of raw text files</a>. Where these hidden pages exist and what they do is covered throughout the relevant chapters.</p>
+</section>
+<section id="the-daily-feature-archive" class="level2">
+<h2 class="anchored" data-anchor-id="the-daily-feature-archive">The Daily Feature Archive</h2>
+<p>The IEM Daily Feature deserves more attention than the one paragraph most visitors give it. Since February 2002, someone at the IEM — almost always Daryl Herzmann — has published a chart or map tied to whatever is currently interesting in the weather record, with a short explanation of what the chart shows and why it matters. These are not press releases. They are the kind of quick analysis a meteorologist does when something catches their attention: an all-time record, an unusual pattern, a new tool worth demonstrating, a climatological pattern that puts the current weather in context.</p>
+<p>The archive is at <a href="https://mesonet.agron.iastate.edu/onsite/features/past.php">mesonet.agron.iastate.edu/onsite/features/past.php</a> and is organized by month. Every entry links to the chart, includes the short write-up, and — critically — includes a “Generate This Chart on Website” link when the chart was produced by Autoplot. That link takes you directly to the Autoplot configuration that produced the chart, with all the parameters already set, so you can run it yourself, change the station, change the year, and immediately start exploring.</p>
+<p>The archive is also searchable by tag at <a href="https://mesonet.agron.iastate.edu/onsite/features/tags/">mesonet.agron.iastate.edu/onsite/features/tags/</a>. Tags include things like <code>winter2526</code> (the current winter storm season), <code>blizzard</code>, <code>thunder</code>, <code>aridity</code>, <code>warmfront</code>, and dozens of others going back years. If you are trying to find examples of a particular type of analysis — say, how the IEM has visualized cold air damming events, or how it handles precipitation type verification — the tag archive is a fast way to find representative examples.</p>
+<p>There is a practical tip buried here for new users: if you do not know where to start with the IEM, start with the Daily Feature archive. Read a month’s worth of entries. Every one links to a live chart that you can immediately run for your own station. By the time you have worked through a few dozen entries, you will have a much more concrete sense of what the tools can do than you would get from reading any amount of documentation.</p>
+</section>
+<section id="what-the-iem-is-not" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-iem-is-not">What the IEM Is Not</h2>
+<p>A few clarifications that save confusion later.</p>
+<p><strong>The IEM is not the official government archive.</strong> NCEI (the National Centers for Environmental Information) is the official custodian of US climate records. The IEM draws on some of the same underlying data — GHCND stations, ASOS observations, NWS COOP reports — but the IEM’s processed products are explicitly labeled as unofficial. This means the IEM’s period-of-record records for your station may not exactly match what NOAA would cite in an official publication. This is not a flaw; it is an honest acknowledgment that different processing choices produce slightly different results, and the IEM’s choices are optimized for usability and currency rather than archival certification.</p>
+<p><strong>The IEM is not primarily a forecast site.</strong> You will not find model output, forecast soundings, or ensemble guidance here. What you will find is historical data, climatology, and analysis tools built on the observational record. The one exception is Model Output Statistics (MOS), which is a statistical bias-correction of model forecasts archived at the station level — but even MOS on the IEM is an archive product, not a live forecast display.</p>
+<p><strong>The IEM is not a real-time alerting service.</strong> It archives NWS warnings and processes them in real time, and it operates iembot — a service that posts warning text to social media — but it is not designed to be the source you rely on for life-safety alerts during an active severe weather event. Use the NWS directly for that. Use the IEM afterward to research what happened.</p>
+<p><strong>The IEM is not always Iowa.</strong> Despite the name, the data coverage extends nationwide and internationally. The observing networks, the Autoplot charts, the warning archive, the MOS data — all of it works for stations across the contiguous US and in many cases beyond. The Iowa-specific products (the Iowa flood center precipitation maps, the ISU Soil Moisture Network data) are a subset. Do not let the Iowa branding lead you to conclude the site is only useful if you care about Iowa weather.</p>
+</section>
+<section id="a-note-on-the-unofficial-label" class="level2">
+<h2 class="anchored" data-anchor-id="a-note-on-the-unofficial-label">A Note on the “Unofficial” Label</h2>
+<p>Throughout the IEM, you will encounter the word “unofficial” applied to climate records and statistics. This is worth understanding precisely, because it means something specific and does not mean what it might first appear to mean.</p>
+<p>The IEM computes daily records and climatological statistics directly from the data it ingests. Because its processing pipeline may handle missing data, duplicate reports, and timing offsets differently than NCEI’s official climatological procedures, the numbers do not always agree exactly. The IEM calls its results “unofficial” to clearly signal that they should not be cited in official government reports or legal proceedings as the authoritative value.</p>
+<p>What “unofficial” does not mean is inaccurate or unreliable for practical purposes. For the kind of analysis a weather enthusiast does — comparing this year’s precipitation to the historical average, finding out what the coldest temperature on record was for your station on a given date, tracking how many days above 90°F a station has had over the past decade — the IEM’s unofficial numbers are entirely appropriate. The differences from official values, when they exist, are typically small and stem from defensible methodological choices rather than errors.</p>
+<p>The label is also a form of legal protection for the university. It keeps the IEM from becoming the de facto cite in every insurance claim or agricultural contract dispute that touches weather data. That is a reasonable position for a free public service to take.</p>
+<hr>
+</section>
+<section id="key-urls-chapter-1" class="level2">
+<h2 class="anchored" data-anchor-id="key-urls-chapter-1">Key URLs — Chapter 1</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Page</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IEM Homepage</td>
+<td><a href="https://mesonet.agron.iastate.edu/">mesonet.agron.iastate.edu</a></td>
+</tr>
+<tr class="even">
+<td>Daily Feature Archive</td>
+<td><a href="https://mesonet.agron.iastate.edu/onsite/features/past.php">mesonet.agron.iastate.edu/onsite/features/past.php</a></td>
+</tr>
+<tr class="odd">
+<td>Feature Tags</td>
+<td><a href="https://mesonet.agron.iastate.edu/onsite/features/tags/">mesonet.agron.iastate.edu/onsite/features/tags/</a></td>
+</tr>
+<tr class="even">
+<td>Feature Titles (full list)</td>
+<td><a href="https://mesonet.agron.iastate.edu/onsite/features/titles.php">mesonet.agron.iastate.edu/onsite/features/titles.php</a></td>
+</tr>
+<tr class="odd">
+<td>Daily Bulletin Signup</td>
+<td><a href="https://groups.google.com/g/iem-dailyb">groups.google.com/g/iem-dailyb</a></td>
+</tr>
+<tr class="even">
+<td>IEM News</td>
+<td><a href="https://mesonet.agron.iastate.edu/onsite/news.phtml">mesonet.agron.iastate.edu/onsite/news.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>RSS Feed</td>
+<td><a href="https://mesonet.agron.iastate.edu/rss.php">mesonet.agron.iastate.edu/rss.php</a></td>
+</tr>
+<tr class="even">
+<td>GitHub Source Code</td>
+<td><a href="https://github.com/akrherz/iem">github.com/akrherz/iem</a></td>
+</tr>
+<tr class="odd">
+<td>Contact</td>
+<td><a href="https://mesonet.agron.iastate.edu/info/contacts.php">mesonet.agron.iastate.edu/info/contacts.php</a></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><em>Next: Chapter 2 — Station Networks: The Foundation of Everything</em></p>
+<hr>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./introduction.html" class="pagination-link" aria-label="Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Introduction</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./station-networks.html" class="pagination-link" aria-label="Chapter 2 — Station Networks: The Foundation of Everything">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 2 — Station Networks: The Foundation of Everything</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><em>Mastering the Mesonet</em> by Jonathan Sailor</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

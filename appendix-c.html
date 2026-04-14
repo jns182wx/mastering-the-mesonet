@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix C — Autoplot Chart Reference – Mastering the Mesonet</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./appendix-d.html" rel="next">
+<link href="./appendix-b.html" rel="prev">
+<link href="./cover.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4fe068456549985ace168f4cf243164b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-a3ef567bd667b203af851dd14653e938.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4fe068456549985ace168f4cf243164b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-fb6658828b4a503c681649acaf155b6b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ecf30f70ec42f4caa62f9adf73cd2649.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-fb6658828b4a503c681649acaf155b6b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./cover.png" alt="Mastering the Mesonet" class="navbar-logo light-content">
+    <img src="./cover.png" alt="Mastering the Mesonet" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Mastering the Mesonet</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./glossary.html">Back Matter</a></li><li class="breadcrumb-item"><a href="./appendix-c.html">Appendix C — Autoplot Chart Reference</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Understanding the IEM</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./what-is-the-iem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1 — What Is the IEM?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./station-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 2 — Station Networks: The Foundation of Everything</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./current-conditions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 3 — Current Conditions: What’s Happening Right Now</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Tools and Applications</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps-and-autoplot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 4 — Apps: IEM’s Interactive Tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./areas-topic-portals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 5 — Areas: Topic Portals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datasets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 6 — Datasets: The Full Archive Explained</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nws-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 7 — NWS Data: Warnings, Forecasts, and Official Products</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Data Access and Quality</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./downloading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 8 — Downloading Data: Every Portal Explained</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webcams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 9 — Webcams</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 10 — Understanding Data Quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./putting-it-all-together.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 11 — Getting the Most Out of IEM: Putting It All Together</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Back Matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Network Quick Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Complete URL Directory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Appendix C — Autoplot Chart Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — GIS Shapefile Download Reference</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#daily" id="toc-daily" class="nav-link active" data-scroll-target="#daily">Daily</a></li>
+  <li><a href="#monthly" id="toc-monthly" class="nav-link" data-scroll-target="#monthly">Monthly</a></li>
+  <li><a href="#yearly" id="toc-yearly" class="nav-link" data-scroll-target="#yearly">Yearly</a></li>
+  <li><a href="#hydrology-drought-monitor-plots" id="toc-hydrology-drought-monitor-plots" class="nav-link" data-scroll-target="#hydrology-drought-monitor-plots">Hydrology / Drought Monitor Plots</a></li>
+  <li><a href="#metar-asos-special-plots" id="toc-metar-asos-special-plots" class="nav-link" data-scroll-target="#metar-asos-special-plots">METAR ASOS Special Plots</a></li>
+  <li><a href="#nass-quickstats-usda-crop-statistics" id="toc-nass-quickstats-usda-crop-statistics" class="nav-link" data-scroll-target="#nass-quickstats-usda-crop-statistics">NASS Quickstats (USDA Crop Statistics)</a></li>
+  <li><a href="#nws-warning-plots" id="toc-nws-warning-plots" class="nav-link" data-scroll-target="#nws-warning-plots">NWS Warning Plots</a></li>
+  <li><a href="#tall-towers-plots" id="toc-tall-towers-plots" class="nav-link" data-scroll-target="#tall-towers-plots">Tall Towers Plots</a></li>
+  <li><a href="#upper-air-raob-sounding-plots" id="toc-upper-air-raob-sounding-plots" class="nav-link" data-scroll-target="#upper-air-raob-sounding-plots">Upper Air / RAOB Sounding Plots</a></li>
+  <li><a href="#miscellaneous" id="toc-miscellaneous" class="nav-link" data-scroll-target="#miscellaneous">Miscellaneous</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./glossary.html">Back Matter</a></li><li class="breadcrumb-item"><a href="./appendix-c.html">Appendix C — Autoplot Chart Reference</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-appendix-c" class="quarto-section-identifier">Appendix C — Autoplot Chart Reference</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>All 260 Autoplot charts, organized by the category groupings used in the IEM’s own interface. Charts are numbered q=1 through q=262, with gaps at q=214 and q=222 (retired). Descriptions are drawn directly from the chart source code.</p>
+<p>Access any chart at: <code>https://mesonet.agron.iastate.edu/plotting/auto/?q={number}</code></p>
+<p>To download the data behind any chart, replace <code>.png</code> with <code>.csv</code> or <code>.xlsx</code> in the chart image URL, or look for the CSV Data / Excel Download links below any generated chart.</p>
+<p>Charts marked ★ are highlighted in the guide as particularly useful for weather hobbyists.</p>
+<hr>
+<section id="daily" class="level2">
+<h2 class="anchored" data-anchor-id="daily">Daily</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>q</th>
+<th>Title</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>51 ★</td>
+<td>Accumulated Station Departures of Precip/GDD/SDD (Automated Stations)</td>
+<td>This plot presents accumulated totals and departures of growing degree days, precipitation and stress degree days.</td>
+</tr>
+<tr class="even">
+<td>108 ★</td>
+<td>Accumulated Station Departures of Precip/GDD/SDD (Long Term Climate)</td>
+<td>This plot presents accumulated totals and departures of growing degree days (GDD), precipitation and stress degree days (SDD).</td>
+</tr>
+<tr class="odd">
+<td>172 ★</td>
+<td>Accumulated Year to Date / Period Precip / Snowfall / CDD / GDD / HDD</td>
+<td>This chart presents year to date accumulated variable for a station of your choice.</td>
+</tr>
+<tr class="even">
+<td>149</td>
+<td>Aridity Index (High Temperature minus Precip Departures)</td>
+<td>This plot presents a time series of Aridity Index.</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>ASOS Daily Min/Max Dew Point/Temp/Feels Like/RH for a Year</td>
+<td>This plot presents the range between the min and maximum observation of your choice for a given station and a given year.</td>
+</tr>
+<tr class="even">
+<td>94</td>
+<td>Bias of 24 Hour High+Low Computation by Hour</td>
+<td>This plot looks at the effect of splitting a 24 hour period at different hours of the day.</td>
+</tr>
+<tr class="odd">
+<td>96</td>
+<td>Bias of 24 Hour Precip Computation by Hour</td>
+<td>This plot looks at the bias associated with computing 24 hour precipitation totals using a given hour of the day as the delimiter.</td>
+</tr>
+<tr class="even">
+<td>82</td>
+<td>Calendar of Daily Observations from Automated or Climate Sites</td>
+<td>This chart presents a series of daily summary data as a calendar.</td>
+</tr>
+<tr class="odd">
+<td>218</td>
+<td>Daily NWS CLImate Report Infographic</td>
+<td>This produces an infographic with some of the information found presented in NWS CLI reports.</td>
+</tr>
+<tr class="even">
+<td>180</td>
+<td>Daily Temperature/Precip/Snowfall Climatology</td>
+<td>This application plots daily climatology for a location or two of your choice.</td>
+</tr>
+<tr class="odd">
+<td>32 ★</td>
+<td>Daily Departures / Percentiles / Ranges for One Year</td>
+<td>This plot presents a daily time series of variable of your choice.</td>
+</tr>
+<tr class="even">
+<td>21</td>
+<td>Change in NCEI 1991-2020 Daily Climatology over X Days</td>
+<td>This autoplot intends to show the spatial distribution of the change in temperature or precipitation climatology over a given period of days.</td>
+</tr>
+<tr class="odd">
+<td>174</td>
+<td>Compare Daily High/Low Temps for ASOS Stations</td>
+<td>This application generates a comparison of daily high and low temperatures between two automated ASOS sites of your choosing.</td>
+</tr>
+<tr class="even">
+<td>215</td>
+<td>Compare Daily High/Low Temps Distributions over Two Periods of Years</td>
+<td>This autoplot generates some metrics on the distribution of temps over a given period of years.</td>
+</tr>
+<tr class="odd">
+<td>91</td>
+<td>Consecutive Day Statistics of High+Low Temps / Precip</td>
+<td>This plot produces statistics on min, max, and average values of a variable over a window of days.</td>
+</tr>
+<tr class="even">
+<td>66</td>
+<td>Consecutive Days Frequency by DOY for High/Low/Precip Above/Below Threshold</td>
+<td>This chart presents the daily frequency of the given date having the prescribed number of previous days above or below some provided treshold.</td>
+</tr>
+<tr class="odd">
+<td>216</td>
+<td>Consecutive Days by Year with Daily Summary Variable Above/Below Threshold</td>
+<td>This chart presents the longest daily streaks of having some threshold meet.</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>Cooling/Growing/Heating/Stress Degree Day Daily Values and Climatology</td>
+<td>This chart produces the daily climatology of Degree Days for a location of your choice.</td>
+</tr>
+<tr class="odd">
+<td>49</td>
+<td>Daily/Multi-Day Frequency of Some Threshold/Range (snow, precip, temps)</td>
+<td>This plot presents the observed frequency of some daily event happening.</td>
+</tr>
+<tr class="even">
+<td>113 ★</td>
+<td>Daily Climatology</td>
+<td>Presents the simple daily climatology as computed by period of record data.</td>
+</tr>
+<tr class="odd">
+<td>176</td>
+<td>Daily/Monthly/Yearly Records Beat Margin</td>
+<td>This chart shows the margin by which a new daily high and low temperatures record beat the previously set record.</td>
+</tr>
+<tr class="even">
+<td>5 ★</td>
+<td>Daily Records for each month of year</td>
+<td>This plot displays the dates with the monthly record of your choice displayed.</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Extreme Jumps or Dips in High/Low Temperature over X days</td>
+<td>This chart attempts to assess by now much the high temperature can change between two or three periods of time.</td>
+</tr>
+<tr class="even">
+<td>147</td>
+<td>Frequency of One Station Warmer/Wetter than Another</td>
+<td>This plot presents the daily frequency of the first station having a higher value than the second station.</td>
+</tr>
+<tr class="odd">
+<td>205</td>
+<td>Frequency of Daily Summary Variables for Automated Stations</td>
+<td>The IEM computes daily summaries of ASOS station data based on available station summaries and computed summaries based on available hourly data.</td>
+</tr>
+<tr class="even">
+<td>252</td>
+<td>Frequency of Daily Variable Above/Below Threshold over period of days (map)</td>
+<td>This autoplot generates a map of the frequency of having at least one day at-or-above or below a given threshold between an inclusive period of days.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Growing Degree Day Periods for One Year by Planting Date</td>
+<td>This plot presents the period over which growing degree days were accumulated between the two thresholds provided by the user.</td>
+</tr>
+<tr class="even">
+<td>240</td>
+<td>Growing Degree Day Obs + Near Term Forecast</td>
+<td>This autoplot combines growing degree day observations along with a near term forecast from the deterministic GFS and NWS NDFD models.</td>
+</tr>
+<tr class="odd">
+<td>204</td>
+<td>Heatmap of Daily / Trailing Daily Temperature / Precip</td>
+<td>This app generates a heatmap-like presentation of daily climate data of your choice.</td>
+</tr>
+<tr class="even">
+<td>225</td>
+<td>Heatmap of Distribution of Trailing Departures</td>
+<td>Departure from climatology metrics have an annual signal that is a function of the climatology.</td>
+</tr>
+<tr class="odd">
+<td>61</td>
+<td>High/Low Temp above/below avg OR dry streaks by NWS CLI Sites</td>
+<td>This plot presents the current streak of days with a high or low temperature above or at-below the daily average temperature.</td>
+</tr>
+<tr class="even">
+<td>19</td>
+<td>Histogram (weathergami) of Daily High/Low Temps + Ranges</td>
+<td>This chart displays a histogram of daily high and low temperatures for a station of your choice.</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Histogram of X Hour Temp/RH/Dew/Pressure Changes</td>
+<td>This plot presents a histogram of the change in some observed variable over a given number of hours.</td>
+</tr>
+<tr class="even">
+<td>60</td>
+<td>Hourly Variable Frequencies/Min/Max by Week of Year</td>
+<td>This plot presents hourly variable metrics from automated stations.</td>
+</tr>
+<tr class="odd">
+<td>86 ★</td>
+<td>IEMRE Daily Reanalysis Plots</td>
+<td>This map presents a daily IEM ReAnalysis variable of your choice.</td>
+</tr>
+<tr class="even">
+<td>249</td>
+<td>IEMRE Hourly Reanalysis Plots</td>
+<td>This map presents an hourly IEM ReAnalysis variable of your choice.</td>
+</tr>
+<tr class="odd">
+<td>139</td>
+<td>Largest / Smallest Local Calendar Day Temperature Differences</td>
+<td>This table presents the 10 largest or smallest differences between the lowest and highest air temperature for a local calendar day.</td>
+</tr>
+<tr class="even">
+<td>168</td>
+<td>Latest Date of Year for High Temperature</td>
+<td>This chart presents the last date of fall or first date of spring that a given temperature threshold was last or first reached.</td>
+</tr>
+<tr class="odd">
+<td>255</td>
+<td>Leaky Bucket Model for Daily Precip + Evaporation</td>
+<td>This autoplot implemments a simple model known as the leaky bucket model.</td>
+</tr>
+<tr class="even">
+<td>229</td>
+<td>Lightning Stroke Density Maps</td>
+<td>This data is courtesy of Vaisala NLDN .</td>
+</tr>
+<tr class="odd">
+<td>262</td>
+<td>Top 15 Events for Daily Variables after Offset Days of certain event</td>
+<td>This autoplot lists out daily climate observation extremes for a given combination of variable threshold and day offset.</td>
+</tr>
+<tr class="even">
+<td>207 ★</td>
+<td>Local Storm Report + COOP Rainfall/Snowfall/Ice Analysis Maps</td>
+<td>Generates an analysis map of rainfall, snowfall, or freezing rain data based on NWS Local Storm Reports, NWS COOP Data, and CoCoRaHS.</td>
+</tr>
+<tr class="odd">
+<td>206</td>
+<td>Map of Daily Automated Station Summaries</td>
+<td>Generates analysis maps of ASOS station data for a given date.</td>
+</tr>
+<tr class="even">
+<td>97</td>
+<td>Map of Departures/Stats over One Period of Days</td>
+<td>This application plots an analysis of station data for a period of your choice.</td>
+</tr>
+<tr class="odd">
+<td>34</td>
+<td>Max Stretch of Days with High/Low Above/Below Threshold or Climatology</td>
+<td>This plot displays the maximum number of consec days above or below some threshold for high or low temperature.</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Min Daily Low after 1 July / Max Daily High for year</td>
+<td>This plot presents the climatology and actual year’s progression of warmest to date or coldest to date temperature.</td>
+</tr>
+<tr class="odd">
+<td>126</td>
+<td>Mixing Ratio / Vapor Pressure Deficit Climatology and Yearly Timeseries Plot</td>
+<td>This plot presents one of two metrics indicating daily humidity levels as reported by a surface weather station.</td>
+</tr>
+<tr class="even">
+<td>84 ★</td>
+<td>MRMS / PRISM / Stage IV / IFC / IEM Reanalysis Estimated Precip (multiday summaries/departures)</td>
+<td>This application generates maps of precipitation daily or multi-day totals.</td>
+</tr>
+<tr class="odd">
+<td>185</td>
+<td>Number of Days to Accumulate an Amount of Precip (MRMS)</td>
+<td>This application will make a map with the number of days it takes to accumulate a given amount of precipitation.</td>
+</tr>
+<tr class="even">
+<td>256</td>
+<td>NWS Regional Temperature and Precipitation (RTP) Reports by IEM</td>
+<td>Due to various software and support issues at the National Weather Service, they generally stopped the generation of Regional Temperature and Precipitation (RTP) reports during 2024.</td>
+</tr>
+<tr class="odd">
+<td>164</td>
+<td>Percentage of NWS CLI Sites Reporting Daily Above/Below Temps or Precip/Snow</td>
+<td>This chart presents a simple accounting of the percentage of first order NWS climate sites that are either above or below average or reporting precipitation / snow each day.</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Percentage of Years within Temperature Range from Averages</td>
+<td>This plot displays the frequency of a daily high or low temperature being within a certain bounds of the long term NCEI climatology for the location.</td>
+</tr>
+<tr class="odd">
+<td>83</td>
+<td>Period Averages or Totals of X days around a given day of the year</td>
+<td>This plot compares a period of days prior to a specified date to the same number of days after a date.</td>
+</tr>
+<tr class="even">
+<td>140</td>
+<td>Period Statistics of Temp/Precip/Wind for a date period each year [ASOS/Automated Stations]</td>
+<td>This plot presents statistics for a period of days each year provided your start date and number of days after that date.</td>
+</tr>
+<tr class="odd">
+<td>107</td>
+<td>Period Statistics of Temp/Precip for a date period each year [COOP/Climate Sites]</td>
+<td>This plot presents aggregate statistics by year for a date period of your choice.</td>
+</tr>
+<tr class="even">
+<td>182</td>
+<td>Precip (MRMS) Coverage Efficiency by State</td>
+<td>This application attempts to assess the effectiveness of a calendar day’s rainfall based on where the rain fell in relation to a previous period of days departure from climatology.</td>
+</tr>
+<tr class="odd">
+<td>110</td>
+<td>Precip Frequency Bins by Climate Week (climodat)</td>
+<td>This plot presents the weekly percentage of precipitation events within a given rainfall bin.</td>
+</tr>
+<tr class="even">
+<td>241</td>
+<td>Real-Time Mesoscale Analysis (RTMA) Max/Min Air Temperature</td>
+<td>NCEP’s Real-Time Mesoscale Analysis (RTMA) provides a fine scale hourly or in the case of the RTMA Rapid-Update (RTMA-RU), 15 minute interval analysis of a number of atmospheric variables.</td>
+</tr>
+<tr class="odd">
+<td>43 ★</td>
+<td>Recent (Past 2-3 Days) Timeseries (Meteogram)</td>
+<td>This plot presents a time series of observations.</td>
+</tr>
+<tr class="even">
+<td>157</td>
+<td>Relative Humidity, Feels Like, Dew Point Climatology by Day of Year</td>
+<td>Based on available hourly or better observations, the IEM computes local calendar day statistics for variables like relative humidity, dew point, and feels like (read: windchill or heat index) temperature.</td>
+</tr>
+<tr class="odd">
+<td>62</td>
+<td>Snow Depth</td>
+<td>This chart presents the daily snow depth reports as a image.</td>
+</tr>
+<tr class="even">
+<td>199</td>
+<td>ISU Soil Moisture Network Daily Plots</td>
+<td>This application generates maps of daily ISU Soil Moisture Network Data.</td>
+</tr>
+<tr class="odd">
+<td>38</td>
+<td>Solar Radiation Estimates ERA5Land, HRRR, MERRAv2, NARR</td>
+<td>This plot presents daily estimates of solar radiation for a given year for the ‘climodat’ stations tracked by the IEM.</td>
+</tr>
+<tr class="even">
+<td>25</td>
+<td>Spread of Daily High and Low Temperatures</td>
+<td>This plot displays the distribution of observed daily high and low temperatures for a given day and given state or station.</td>
+</tr>
+<tr class="odd">
+<td>137</td>
+<td>Start Date of Spring/Fall with Statistics</td>
+<td>This plot displays some metrics about the start date and duration of the spring or fall season.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>State Areal Coverage of Precip Intensity over X Days</td>
+<td>Using the gridded IEM ReAnalysis of daily precipitation.</td>
+</tr>
+<tr class="odd">
+<td>89</td>
+<td>State Areal Coverage/Efficiency of Precip</td>
+<td>This is a complex plot to describe! For each 24 hour period (roughly ending 7 AM), the IEM computes a gridded precipitation estimate.</td>
+</tr>
+<tr class="even">
+<td>81</td>
+<td>Standard Deviation of Daily Temperatures</td>
+<td>This chart presents two measures of temperature variability.</td>
+</tr>
+<tr class="odd">
+<td>28</td>
+<td>Trailing Number of Days Precip Total Rank</td>
+<td>This plot presents trailing day precipitation metrics.</td>
+</tr>
+<tr class="even">
+<td>228</td>
+<td>Trailing Standardized Precip (SPI) + Drought Monitor</td>
+<td>This visualization mashes up the US Drought Monitor and three trailing day standardized precipitation index of your choice within a map presentation for a single state.</td>
+</tr>
+<tr class="odd">
+<td>142</td>
+<td>Trailing X Number of Days Temp/Precip Departures</td>
+<td>This plot presents the trailing X number of days temperature or precipitation departure from long term average.</td>
+</tr>
+<tr class="even">
+<td>132</td>
+<td>Top 10 Precip/Temperature Values by Month/Season</td>
+<td>This plot displays the top ten events for a given site and period of your choice.</td>
+</tr>
+<tr class="odd">
+<td>190</td>
+<td>Year of Daily High/Low Temperature Record</td>
+<td>This chart presents the year that the present day climatology record resides.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="monthly" class="level2">
+<h2 class="anchored" data-anchor-id="monthly">Monthly</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>q</th>
+<th>Title</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>130</td>
+<td>Average High/Low Temperature with/without Snowcover</td>
+<td>This chart presents violin plots of the distribution of daily high and low temperatures on dates with and without snow cover by month.</td>
+</tr>
+<tr class="even">
+<td>125</td>
+<td>Climatological Maps of Period Averages</td>
+<td>This application produces map analysis of climatological averages.</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>Comparison of Multi-Month Totals/Averages</td>
+<td>This app allows the arbitrary comparison of months against other months.</td>
+</tr>
+<tr class="even">
+<td>55</td>
+<td>Daily Climatology Comparison</td>
+<td>This plot displays a comparison of various daily temperature climatologies.</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Daily High/Low Temps or Precip with Climatology</td>
+<td>Daily plot of observed daily summary variables along with the daily climatology for the nearest (sometimes same) location.</td>
+</tr>
+<tr class="even">
+<td>129</td>
+<td>Daily Observation Percentiles/Frequencies by Month</td>
+<td>This chart plots the monthly percentiles that a given daily value has.</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Daily Temperature Change Frequencies by Month</td>
+<td>This plot displays the directional frequency of day to day changes in high or low temperature summarized by month.</td>
+</tr>
+<tr class="even">
+<td>71</td>
+<td>Daily Wind Speed, Gust, and Direction for Single Month</td>
+<td>This plot displays daily average wind speeds for a given year and month of your choice.</td>
+</tr>
+<tr class="odd">
+<td>98</td>
+<td>Day of Month Frequency of meeting temp/precip threshold</td>
+<td>This plot produces the daily frequency of a given criterion being meet for a station and month of your choice.</td>
+</tr>
+<tr class="even">
+<td>65</td>
+<td>Day of the Month with the coldest/warmest temperature</td>
+<td>This plot displays the frequency of a given day in the month having the coldest high or low temperature of that month for a year.</td>
+</tr>
+<tr class="odd">
+<td>161</td>
+<td>Days per month/season above/below some threshold</td>
+<td>This application plots the number of days for a given month or period of months that a given variable was above or below some threshold.</td>
+</tr>
+<tr class="even">
+<td>29</td>
+<td>Frequency of Hourly Variable within Range by Month</td>
+<td>This plot presents the frequency of a given hourly variable being between two inclusive thresholds.</td>
+</tr>
+<tr class="odd">
+<td>116</td>
+<td>Cooling/Heating Degree Days monthly totals</td>
+<td>This chart presents monthly cooling degree days or heating degree days for a 20 year period of your choice.</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Consecutive Hours / Streaks Above/Below Threshold</td>
+<td>Based on hourly or better METAR reports, this plot displays the longest periods above or below a given temperature threshold.</td>
+</tr>
+<tr class="odd">
+<td>154</td>
+<td>Hourly Temperature Averages by Month</td>
+<td>This chart presents an average hourly value for a given month or season over the years covering the period of record for the site.</td>
+</tr>
+<tr class="even">
+<td>85</td>
+<td>Hourly Frequencies / Last Occurence by Month</td>
+<td>Based on IEM archives of METAR reports, this application produces the hourly frequency of a given variable at or above or below a threshold.</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>Hours of Precip by Month</td>
+<td>This chart displays the number of hourly observations each month that reported measurable precipitation.</td>
+</tr>
+<tr class="even">
+<td>177</td>
+<td>ISU Soil Moisture Network Timeseries Plots</td>
+<td>This application generates time series charts using data from the ISU Soil Moisture Network.</td>
+</tr>
+<tr class="odd">
+<td>115</td>
+<td>Monthly Heatmap of Summary Totals</td>
+<td>This reports presents simple monthy and yearly summary statistics.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Month Precip vs Month Growing Degree Day Departures</td>
+<td>This plot compares the growing degree day vs precipitation departure for a given month and station.</td>
+</tr>
+<tr class="odd">
+<td>223</td>
+<td>Monthly/Seasonal Partition of Temperature/Precip Reports</td>
+<td>This chart presents the monthly/seasonal partition of how a daily observed climate variable is observed.</td>
+</tr>
+<tr class="even">
+<td>57</td>
+<td>Monthly Precip/Temperature Records or Climatology</td>
+<td>This plot displays the monthly records or climatology for a station of your choice.</td>
+</tr>
+<tr class="odd">
+<td>95</td>
+<td>Monthly Precip/Temperature with El Nino SOI Index Relationship</td>
+<td>This chart displays the combination of average temperature and total precipitation for one or more months of your choice.</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Monthly Precip/Temperature Climate District / Statewide Ranks/Aridity</td>
+<td>The map presents IEM computed climate district or statewide values for a metric of your choice.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Monthly/Yearly Precip/Temperature Statistics by Year</td>
+<td>This plot displays a single month’s worth of data over all of the years in the period of record.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Monthly Precip/Temperature Distributions</td>
+<td>This application plots out the distribution of some monthly metric for single month for all tracked sites within one state.</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Monthly Precip Reliability</td>
+<td>This plot presents the frequency of having a month’s preciptation at or above some threshold.</td>
+</tr>
+<tr class="even">
+<td>23</td>
+<td>Monthly Station Departures + El Nino 3.4 Index Time Series</td>
+<td>This plot presents the combination of monthly temperature or precipitation departures and El Nino index values.</td>
+</tr>
+<tr class="odd">
+<td>36</td>
+<td>Month warmer/wetter than other Month for Year</td>
+<td>This plot summarizes the frequency of one month being warmer/wetter than another month for that calendar year.</td>
+</tr>
+<tr class="even">
+<td>58</td>
+<td>One Day’s Precip Greater than X percentage of Monthly Total</td>
+<td>Displays the number of times that a single day’s precipitation was greater than some portion of the monthly total.</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Quantile / Quantile Plot of Daily Temperatures for Two Months/Periods</td>
+<td>This plot compares the distribution of daily temperatures for two months or periods for a single station of your choice.</td>
+</tr>
+<tr class="even">
+<td>47</td>
+<td>Snowfall vs Precip Total for a Month</td>
+<td>This chart displays the combination of liquid precipitation with snowfall totals for a given month.</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Scenarios for this month besting some previous month</td>
+<td>This plot compares the month to date average temperature of this month against any previous month of your choice.</td>
+</tr>
+<tr class="even">
+<td>138</td>
+<td>Wind Speed and Wind Direction Monthly Climatology</td>
+<td>This graph presents monthly average wind speed values along with vector-averaged average wind direction.</td>
+</tr>
+<tr class="odd">
+<td>173</td>
+<td>Wind Speed Hourly Climatology by Month or Period</td>
+<td>This chart presents the hourly average wind speeds by month of the year or by custom periods.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="yearly" class="level2">
+<h2 class="anchored" data-anchor-id="yearly">Yearly</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>q</th>
+<th>Title</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>135</td>
+<td>Accumulated Days with High/Low Above/Below Threshold</td>
+<td>This plot displays the accumulated number of days that the high or low temperature was above or below some threshold.</td>
+</tr>
+<tr class="even">
+<td>246</td>
+<td>Accumulated GDD/Precip Threshold Frequency by Day of Year</td>
+<td>This autoplot generates a probability of a specified accumulation threshold being reached by the given calendar date.</td>
+</tr>
+<tr class="odd">
+<td>76</td>
+<td>Dew Point / Vapor Pressure Deficit / RH Distributions by Year or Season</td>
+<td>Simple plot of yearly average dew points by year, season, or month.</td>
+</tr>
+<tr class="even">
+<td>125</td>
+<td>Climatological Maps of Annual/Monthly Averages</td>
+<td>This application produces map analysis of climatological averages.</td>
+</tr>
+<tr class="odd">
+<td>151</td>
+<td>Difference between two periods or single period of years [map]</td>
+<td>This autoplot can either produce a plot of averages for a given period or annual over a period of years; or a difference between a second set of years.</td>
+</tr>
+<tr class="even">
+<td>187</td>
+<td>Compare one station yearly summary vs entire state</td>
+<td>This chart presents the rank a station’s yearly summary value has against an unweighted population of available observations in the state.</td>
+</tr>
+<tr class="odd">
+<td>244</td>
+<td>Compare NCEI Climdiv to IEM Climodat Statewide Values</td>
+<td>The IEM attempts to create areal averaged climate values akin to what NCEI has with its “Climdiv” dataset.</td>
+</tr>
+<tr class="even">
+<td>128</td>
+<td>Comparison of Yearly Summaries between two stations</td>
+<td>This chart compares yearly summaries between two long term climate sites.</td>
+</tr>
+<tr class="odd">
+<td>99 ★</td>
+<td>Daily High + Low Temperatures with Departures</td>
+<td>This plot produces a time series difference between daily high and low temperatures against climatology.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Days per year and first/latest date above/below given threshold</td>
+<td>This plot presents the yearly first or last date of a given high or low temperature along with the number of days that year above/below the threshold along with the cumulative distribution function for the first date! When you select a low temperatur</td>
+</tr>
+<tr class="odd">
+<td>184</td>
+<td>Days per year with High Temperature above temperature thresholds</td>
+<td>This plot shows the number of days with a high temperature at or above a given threshold.</td>
+</tr>
+<tr class="even">
+<td>74</td>
+<td>Days per year by season or year with temperature above/below threshold</td>
+<td>The number of days for a given season that are either above or below some temperature threshold.</td>
+</tr>
+<tr class="odd">
+<td>181</td>
+<td>Days per year with temp/precip/snowfall within ranges</td>
+<td>This application plots frequencies of a variable of your choice for five bins of your choice.</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>End/Start Date of Summer (warmest 91 day period) per Year</td>
+<td>This chart presents the start or end date of the warmest 91 day period each year.</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>First Fall Temp Below Threshold (First Freeze/Frost)</td>
+<td>This chart presents the date of the first fall (date after 1 July) temperature below threshold 1 and then the number of days after that date until threshold 2 was reached.</td>
+</tr>
+<tr class="even">
+<td>165</td>
+<td>First / Last Date of Air/Soil Temperature Threshold [map]</td>
+<td>This app generates a map showing either an explicit year’s first or last date or the given percentile (observed frequency) date over all available years of a given temperature threshold.</td>
+</tr>
+<tr class="odd">
+<td>119</td>
+<td>Frequency of First/Last Fall High/Low Temp by Day of Year</td>
+<td>This chart presents the accumulated frequency of a temperature threshold being the first time observed or last time observed during the fall season.</td>
+</tr>
+<tr class="even">
+<td>120</td>
+<td>Frequency of Last Spring High/Low Temperature by Day of Year</td>
+<td>This chart presents the accumulated frequency of having the last spring temperature at or below a given threshold.</td>
+</tr>
+<tr class="odd">
+<td>189</td>
+<td>General yearly totals with trend line fitted</td>
+<td>Create plots of yearly totals and optionally fit a linear trendline.</td>
+</tr>
+<tr class="even">
+<td>179</td>
+<td>Growing Degree Day Scenarios For This Year</td>
+<td>This application creates two 2-D histograms of GDD accumulation frequencies.</td>
+</tr>
+<tr class="odd">
+<td>152</td>
+<td>Growing Season Differences Map between Two Periods</td>
+<td>This map produces an analysis of change in the number of days for the growing season.</td>
+</tr>
+<tr class="even">
+<td>148</td>
+<td>Holiday or Same Day Daily Weather Observations each year</td>
+<td>This plot presents a daily observation for a site and year on a given date / holiday date each year.</td>
+</tr>
+<tr class="odd">
+<td>53</td>
+<td>Hourly Frequency of Variable within Certain Ranges</td>
+<td>Based on hourly observations, this plot displays the frequency of a given variable falling within a set of thresholds.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Last Spring and First Fall Date above/below given threshold</td>
+<td>This plot presents the period between the first or last date for spring and fall season that the temperature was above or below some threshold.</td>
+</tr>
+<tr class="odd">
+<td>64</td>
+<td>Last or First Snowfall of Each Winter Season</td>
+<td>This chart displays either the first or last date of the winter season with a snowfall of a given intensity.</td>
+</tr>
+<tr class="even">
+<td>33</td>
+<td>Maximum Low Temperature Drop</td>
+<td>This plot presents the largest drop in low temperature during a period between 1 July and 30 June of the next year, but not including the July data of that year.</td>
+</tr>
+<tr class="odd">
+<td>188</td>
+<td>Max/Min High/Low after first temperature exceedence of season</td>
+<td>This plot presents the yearly minimum temperature after the first spring temperature above a given value or the maximum temperature after the first fall temperature below a given value.</td>
+</tr>
+<tr class="even">
+<td>105</td>
+<td>Maximum Period between Precip Amounts</td>
+<td>This plot presents three precipitation metrics for a site of your choice.</td>
+</tr>
+<tr class="odd">
+<td>46</td>
+<td>Minimum Wind Chill / Max Heat Index Temperature</td>
+<td>This chart presents the frequency of observed minimum wind chill or maximum heat index over the period of record for the observation site.</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Monthly Temperature Range</td>
+<td>This chart presents the range between the warmest high temperature and the coldest low temperature for a given month for each year.</td>
+</tr>
+<tr class="odd">
+<td>44 ★</td>
+<td>NWS Office Accumulated SVR+TOR Warnings</td>
+<td>This plot displays an accumulated total of office issued watch, warning, advisories.</td>
+</tr>
+<tr class="even">
+<td>69</td>
+<td>Percentage of Days each Year Above/Below Average</td>
+<td>The frequency of days per year that the temperature was above/below average.</td>
+</tr>
+<tr class="odd">
+<td>77</td>
+<td>Period between Last and First High Temperature for Year</td>
+<td>For each year, the average first and last date of a given temperature is computed.</td>
+</tr>
+<tr class="even">
+<td>134</td>
+<td>Period each year that was warmest/coldest/wettest/driest</td>
+<td>This plot displays the period of consecutive days each year with the extreme criterion meet.</td>
+</tr>
+<tr class="odd">
+<td>75 ★</td>
+<td>Precip Totals by Season/Year</td>
+<td>Simple plot of seasonal/yearly precipitation totals.</td>
+</tr>
+<tr class="even">
+<td>63 ★</td>
+<td>Records Set by Year (Max High / Min Low / Max Precip)</td>
+<td>This chart plots the number of daily maximum high temperatures, minimum low temperatures and precipitation records set by year.</td>
+</tr>
+<tr class="odd">
+<td>144</td>
+<td>Soil Temperature Periods Above/Below Threshold in Spring</td>
+<td>This plot uses hourly 4 inch depth soil temperature observations from the ISU Soil Moisture Network.</td>
+</tr>
+<tr class="even">
+<td>145</td>
+<td>Soil Temperature / Moisture Daily Time Series by Year</td>
+<td>This chart presents daily timeseries of soil temperature or moisture.</td>
+</tr>
+<tr class="odd">
+<td>175</td>
+<td>Snow Coverage Percentage for State For One Winter</td>
+<td>This chart displays estimated areal coverage of snow cover for a single state.</td>
+</tr>
+<tr class="even">
+<td>133</td>
+<td>Snowfall Season Totals Split by Date within Season</td>
+<td>This plot displays the total reported snowfall for a period prior to a given date and then after the date for the winter season.</td>
+</tr>
+<tr class="odd">
+<td>103</td>
+<td>Step Ups in High Temp / Step Downs in Low Temp by Year</td>
+<td>This plot analyzes the number of steps down in low temperature during the fall season and the number of steps up in high temperature during the spring season.</td>
+</tr>
+<tr class="even">
+<td>100 ★</td>
+<td>Temperature / Precip Statistics by Year</td>
+<td>This plot displays a metric for each year.</td>
+</tr>
+<tr class="odd">
+<td>136</td>
+<td>Time per Winter Season below Wind Chill Threshold</td>
+<td>This plot displays the number of accumulated hours below a given wind chill temperature threshold by season.</td>
+</tr>
+<tr class="even">
+<td>104</td>
+<td>Trailing X day temp/precip departures (weather cycling)</td>
+<td>This plot presents the time series of trailing X number of day departures evaluated every Y days forward in time.</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>Yearly Precip Contributions by Daily Totals</td>
+<td>Using long term data, five precipitation bins are constructed such that each bin contributes 20% to the annual precipitation total.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="hydrology-drought-monitor-plots" class="level2">
+<h2 class="anchored" data-anchor-id="hydrology-drought-monitor-plots">Hydrology / Drought Monitor Plots</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>q</th>
+<th>Title</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>160 ★</td>
+<td>River Gauge Obs and Forecasts from HML Products</td>
+<td>This page presents a sphagetti plot of river stage and forecasts.</td>
+</tr>
+<tr class="even">
+<td>178</td>
+<td>NWS RFC Flash Flood Guidance Plots</td>
+<td>This application plots Flash Flood Guidance for a time of your choice.</td>
+</tr>
+<tr class="odd">
+<td>183</td>
+<td>US Drought Monitor Areal Coverage by State</td>
+<td>This plot presents a time series of areal coverage of United States Drought Monitor for a given state of your choice.</td>
+</tr>
+<tr class="even">
+<td>186</td>
+<td>US Drought Monitor Change in Areal Coverage by State</td>
+<td>This plot shows the weekly change in drought monitor intensity expressed in terms of category change over the area of the selected state.</td>
+</tr>
+<tr class="odd">
+<td>194</td>
+<td>US Drought Monitor Time Duration over Period Maps</td>
+<td>This application generates a heatmap of the frequency of a given drought classification.</td>
+</tr>
+<tr class="even">
+<td>193</td>
+<td>US Drought Monitor + Weather Prediction Center (WPC) Forecast Rain (QPF)</td>
+<td>Generates a map of WPC Quantitative Precipitation Forecast (QPF) and most recent US Drought Monitor to the date choosen to plot the WPC forecast</td>
+</tr>
+<tr class="odd">
+<td>231</td>
+<td>Weekly Statewide SPI Changes and Drought Classification</td>
+<td>This autoplot produces an infographic for a given state with some diagnostics on the weekly change in Standardized Precipitation Index (SPI) over a given day interval.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="metar-asos-special-plots" class="level2">
+<h2 class="anchored" data-anchor-id="metar-asos-special-plots">METAR ASOS Special Plots</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>q</th>
+<th>Title</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>78</td>
+<td>Average Dew Point/RH% by Air Temperature by Month or Season or Year</td>
+<td>This plot displays the average dew point at a given air temperature along with the envelope between the 5th and 95th percentile.</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Cloud Amount and Level Timeseries / Visibility for One Month</td>
+<td>This chart is an attempted illustration of the amount of cloudiness that existed at a METAR site for a given month.</td>
+</tr>
+<tr class="odd">
+<td>88</td>
+<td>Cloudiness Impact on Hourly Temperatures</td>
+<td>This plot attempts to show the impact of cloudiness on temperatures.</td>
+</tr>
+<tr class="even">
+<td>214</td>
+<td>Combos of Hourly Observations Var Vs Var</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>59</td>
+<td>Daily u and vs Wind Component Climatologies</td>
+<td>This plot presents a climatology of wind observations.</td>
+</tr>
+<tr class="even">
+<td>79</td>
+<td>Dew Point Distribution by Wind Direction by Month or Season or Year</td>
+<td>This plot displays the average dew point at a given wind direction.</td>
+</tr>
+<tr class="odd">
+<td>54</td>
+<td>Difference between morning low or afternoon high temperature between two sites</td>
+<td>This application plots the difference in morning low or afternoon high temperature between two sites of your choice.</td>
+</tr>
+<tr class="even">
+<td>250</td>
+<td>Difference between two ASOS/METAR stations for a given hourly variable</td>
+<td>This autoplot presents some metrics when comparing a single variable between two airport weather stations.</td>
+</tr>
+<tr class="odd">
+<td>167</td>
+<td>Flight / Aviation Condition (VFR, MVFR, IFR, LIFR) hourly for one month</td>
+<td>This chart summarizes Flight Category by hour and day of a given month.</td>
+</tr>
+<tr class="even">
+<td>87</td>
+<td>Frequency of METAR Code (Thunder, etc) by week or day by hour</td>
+<td>Frequency plot partitioned by hour and day or week of the year for a given METAR code to appear in the present weather.</td>
+</tr>
+<tr class="odd">
+<td>131</td>
+<td>Frequency of Overcast Clouds / Clear Skies by Air Temperature by month/season</td>
+<td>This plot displays the frequency of having overcast or clear sky conditions reported by air temperature.</td>
+</tr>
+<tr class="even">
+<td>93</td>
+<td>Heat Index / Temperature / Dew Point / Wind Chill Hourly Histogram</td>
+<td>Caution: This plot takes a bit of time to generate.</td>
+</tr>
+<tr class="odd">
+<td>192</td>
+<td>Hourly Analysis Maps of ASOS/METAR Stations</td>
+<td>Generates analysis maps of ASOS station data.</td>
+</tr>
+<tr class="even">
+<td>153</td>
+<td>Hourly Extremes by Month/Season/Day Period/Year</td>
+<td>This table presents the extreme hourly value of some variable of your choice based on available observations maintained by the IEM.</td>
+</tr>
+<tr class="odd">
+<td>159</td>
+<td>Hourly Frequency / Histogram by year and by hour of day</td>
+<td>Based on available hourly observation reports by METAR stations, this application presents the frequency of number of hours for a given month or season at a given threshold.</td>
+</tr>
+<tr class="even">
+<td>106</td>
+<td>Hourly variable distributions on days exceeding threshold</td>
+<td>This plot displays hourly variable distributions on dates that meet the criterion for having at least one observation at the given threshold.</td>
+</tr>
+<tr class="odd">
+<td>202</td>
+<td>Hourly variable comparison between two hours on one day</td>
+<td>This application presents daily comparisons of an automation station’s hourly data.</td>
+</tr>
+<tr class="even">
+<td>169</td>
+<td>Largest Rise/Drop in Temp/Dew Point/Pressure over X Hours</td>
+<td>This chart presents the largest change in some observed variable over a given number of hours.</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td>Long term observation time series</td>
+<td>This chart displays a simple time series of an observed variable for a location of your choice.</td>
+</tr>
+<tr class="even">
+<td>45</td>
+<td>Monthly Frequency of Overcast Conditions</td>
+<td>Computes the frequency of having an overcast sky reported.</td>
+</tr>
+<tr class="odd">
+<td>170</td>
+<td>Monthly Frequency of Present Weather Code in METAR Report</td>
+<td>This chart totals the number of distinct calendar days or hours per month that a given present weather condition is reported within the METAR data feed.</td>
+</tr>
+<tr class="even">
+<td>67</td>
+<td>Monthly Frequency of Wind Speeds by Air Temperature</td>
+<td>This plot displays the frequency of having a reported wind speed be above a given threshold by reported temperature and by month.</td>
+</tr>
+<tr class="odd">
+<td>37 ★</td>
+<td>MOS Forecast Ranges + ASOS Observations</td>
+<td>This chart displays the combination of Model Output Statistics (MOS) forecasts and actual observations by the automated station the MOS forecast is for.</td>
+</tr>
+<tr class="even">
+<td>211</td>
+<td>One Minute Interval Plots</td>
+<td>This application generates charts of 1 minute interval ASOS data, where available.</td>
+</tr>
+<tr class="odd">
+<td>222</td>
+<td>One Minute Precip During Severe Weather</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>162</td>
+<td>Cloud Ceilings 2D Histogram (Level by Week)</td>
+<td>This plot presents a 2-D histogram of reported cloud ceilings as inferred by the METAR cloud amount reports of at least BKN (broken) or OVC (overcast) from the automated sensor.</td>
+</tr>
+<tr class="odd">
+<td>213</td>
+<td>Percentiles of Hourly ASOS Data by Day, Week, Month, or Year</td>
+<td>This application generates percentiles based on available data from the selected station.</td>
+</tr>
+<tr class="even">
+<td>146</td>
+<td>Temperature Frequency by Week During Precip</td>
+<td>This chart displays the frequency of having measurable precipitation reported by an ASOS site and the air temperature that was reported at the same time.</td>
+</tr>
+<tr class="odd">
+<td>155</td>
+<td>Top 10 / Most Recent Hourly Reports from ASOS Stations</td>
+<td>Based on available hourly observation reports by METAR stations, this application presents the top 10 events for a given metric of your choice.</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Wind Rose when specified criterion is meet</td>
+<td>This application generates a wind rose for a given criterion being meet.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="nass-quickstats-usda-crop-statistics" class="level2">
+<h2 class="anchored" data-anchor-id="nass-quickstats-usda-crop-statistics">NASS Quickstats (USDA Crop Statistics)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>q</th>
+<th>Title</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>238</td>
+<td>NASS County Yield Maps</td>
+<td>This app generates maps of yearly USDA NASS county yield estimates.</td>
+</tr>
+<tr class="even">
+<td>239</td>
+<td>NASS County Yields + Weather Station Summaries</td>
+<td>This autoplot combines the USDA NASS county yield estimates with summarized weather variables from a single weather station.</td>
+</tr>
+<tr class="odd">
+<td>156</td>
+<td>NASS Crop Condition by Year for Six States</td>
+<td>This chart presents crop condition reports from USDA/NASS.</td>
+</tr>
+<tr class="even">
+<td>127</td>
+<td>NASS Crop Progress by Year</td>
+<td>This chart presents the crop progress by year.</td>
+</tr>
+<tr class="odd">
+<td>197</td>
+<td>NASS Crop Progress State Average Map</td>
+<td>This generates a map showing USDA NASS weekly statistics.</td>
+</tr>
+<tr class="even">
+<td>209</td>
+<td>NASS Crop Progress Weekly Change</td>
+<td>This plot presents the weekly change in a given USDA NASS Crop Progress report variable.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="nws-warning-plots" class="level2">
+<h2 class="anchored" data-anchor-id="nws-warning-plots">NWS Warning Plots</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>q</th>
+<th>Title</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>196</td>
+<td>ASOS/METAR Heat Index / Wind Chill Frequencies by NWS Alert Headline</td>
+<td>This plot presents a frequency of having either a heat index or wind chill advisory/warning active for a given computed feels like temperature.</td>
+</tr>
+<tr class="even">
+<td>232</td>
+<td>ASOS/METAR Time Series during NWS Alert Headline (Blizzard / Fire / Fog / Wind / Heat / Wind Chill)</td>
+<td>This app plots ASOS/METAR data during a period of your choice and overlays NWS Watch, Warning, and Advisory data.</td>
+</tr>
+<tr class="odd">
+<td>191</td>
+<td>Calendar Plot of Watch/Warn/Adv Daily Counts</td>
+<td>This application presents a calendar of daily counts of the number of watch, warning, advisories issued by day.</td>
+</tr>
+<tr class="even">
+<td>253</td>
+<td>NWS Damage Assessment Toolkit (DAT) Tornado Tracks + Lead Time</td>
+<td>This autoplot combines NWS Damage Assessment Toolkit (DAT) tornado tracks (lines) with Tornado Warning (polygons) to provide along track estimates of lead time.</td>
+</tr>
+<tr class="odd">
+<td>92 ★</td>
+<td>Days since Last Watch/Warning/Advisory by WFO</td>
+<td>This map depicts the number of days since a Weather Forecast Office has issued a given VTEC product.</td>
+</tr>
+<tr class="even">
+<td>72</td>
+<td>Frequency of Watch/Warning/Advisories by Time of Day</td>
+<td>This chart presents a histogram of the Watch, Warning, Advisory valid time.</td>
+</tr>
+<tr class="odd">
+<td>50</td>
+<td>Frequency of Hail/Wind Tags used in Severe TStorm Warnings</td>
+<td>This app produces a table of frequencies of wind and hail tags used in NWS Severe Thunderstorm Warnings.</td>
+</tr>
+<tr class="even">
+<td>52 ★</td>
+<td>Gantt Chart of Watch/Warning/Advisories by WFO or UGC</td>
+<td>Gantt chart of watch, warning, and advisories (WaWa) issued by an NWS Forecast Office for a start date and number of days of your choice.</td>
+</tr>
+<tr class="odd">
+<td>245</td>
+<td>Local Storm Reports by Month/Year + Top 10 Daily</td>
+<td>This chart presents the total number of Local Storm Reports disseminated by the NWS by month and year.</td>
+</tr>
+<tr class="even">
+<td>234</td>
+<td>Local Storm Reports Calendar Counts</td>
+<td>This autoplot generates a calendar showing calendar day Local Storm Report totals by NWS Weather Forecast Office (WFO) or State.</td>
+</tr>
+<tr class="odd">
+<td>163</td>
+<td>Local Storm Reports Issued by WFO/State [map]</td>
+<td>This application generates a map displaying the number of LSRs issued between a period of your choice.</td>
+</tr>
+<tr class="even">
+<td>102</td>
+<td>Local Storm Report Source Type Ranks by Year</td>
+<td>The National Weather Service issues Local Storm Reports (LSRs) with a label associated with each report indicating the source of the report.</td>
+</tr>
+<tr class="odd">
+<td>237</td>
+<td>Map of WFO/CWSU Miscellaneous Event Counts (SPS/CWA)</td>
+<td>This autoplot is a bit of a catch-all for mapping event counts at a WFO or CWSU map unit.</td>
+</tr>
+<tr class="even">
+<td>260</td>
+<td>Map of WFO Watch/Warning/Advisories over a Time Period</td>
+<td>This autoplot maps out the issued NWS Watch/Warning/Advisory events over a given time period of your choice.</td>
+</tr>
+<tr class="odd">
+<td>44 ★</td>
+<td>NWS Office Accumulated Watch/Warning/Advisories by Year</td>
+<td>This plot displays an accumulated total of office issued watch, warning, advisories.</td>
+</tr>
+<tr class="even">
+<td>68</td>
+<td>Number of Distinct Phenomena/Significance VTEC per Year</td>
+<td>This chart shows the number of VTEC phenomena and significance combinations issued by a NWS Forecast Office for a given year.</td>
+</tr>
+<tr class="odd">
+<td>73</td>
+<td>Number of Watch/Warning/Advisories Issued per Year</td>
+<td>This chart displays the number of products issued by a NWS Office or state by year for a given watch, warning, or advisory of your choice.</td>
+</tr>
+<tr class="even">
+<td>171</td>
+<td>Number of Watch/Warning/Advisories Issued per Year per Month + Top 10 Daily</td>
+<td>This chart displays the monthly number of distinct NWS Office issued watch / warning / advisory product.</td>
+</tr>
+<tr class="odd">
+<td>247</td>
+<td>NWS Watch Warning Advisory (WaWa) Map + Population Stats</td>
+<td>This autoplot generates a map of active NWS Watch, Warnings, and Advisories active at the given timestamp.</td>
+</tr>
+<tr class="even">
+<td>251</td>
+<td>NWS Warning Load Time Series</td>
+<td>The purpose of this autoplot is to generate a time series of NWS warning load with time for short fuse warnings.</td>
+</tr>
+<tr class="odd">
+<td>70</td>
+<td>Period between First and Last VTEC Product Each Year</td>
+<td>This chart attempts to display the period between the first and last VTEC enabled watch, warning or advisory issuance by year.</td>
+</tr>
+<tr class="even">
+<td>248</td>
+<td>Period between First and Last SPC/WPC Outlook each Year</td>
+<td>This chart displays the period each year between the first and last SPC/WPC outlook type for a given NWS forecast office, state or county.</td>
+</tr>
+<tr class="odd">
+<td>224</td>
+<td>Population/Area under NWS Watch/Warning/Advisory at Time</td>
+<td>This autoplot attempts to estimate the number of people or area in the US under a given NWS Watch/Warning/Advisory (WaWA).</td>
+</tr>
+<tr class="even">
+<td>203</td>
+<td>Storm Based Warning Polygon Visual Summary</td>
+<td>This application generates a visual summary of polygons issued for a given UTC date.</td>
+</tr>
+<tr class="odd">
+<td>195</td>
+<td>Storm Motion distribution based on NWS Warnings</td>
+<td>Some of the warnings that the National Weather Service issues includes a storm motion vector.</td>
+</tr>
+<tr class="even">
+<td>201</td>
+<td>SPC Convective/Fire Wx or WPC Excessive Rainfall Outlook Calendar</td>
+<td>This application presents a calendar of Storm Prediction Center or Weather Prediction Center outlooks by state, WFO, or county.</td>
+</tr>
+<tr class="odd">
+<td>258</td>
+<td>SPC Convective/Fire Wx or WPC Excessive Rainfall Outlook Progression for Lat/Lon</td>
+<td>This tool generates an info-graphic with the progression of outlooks for a given point and date.</td>
+</tr>
+<tr class="even">
+<td>230</td>
+<td>SPC Convective/Fire Wx or WPC Excessive Rainfall Last Event Infographic</td>
+<td>This application presents an infographic showing the most recent date of a given SPC outlook threshold as per IEM unofficial archives.</td>
+</tr>
+<tr class="odd">
+<td>200</td>
+<td>SPC + WPC Outlook Heatmap</td>
+<td>This application generates heatmaps of Storm Prediction Center convective outlooks.</td>
+</tr>
+<tr class="even">
+<td>143</td>
+<td>Special Weather Statements (SPS) Polygon Count by Year by Month</td>
+<td>The NWS issues Special Weather Statements (SPS) products that often cover events that are just below severe limits and/or not covered by other headline products.</td>
+</tr>
+<tr class="odd">
+<td>233</td>
+<td>Special Weather Statements (SPS) Polygon Calendar of Daily Counts</td>
+<td>This calendar presents the number of Special Weather Statements that contain polygons issued per day.</td>
+</tr>
+<tr class="even">
+<td>166</td>
+<td>Storm Prediction Center (SPC) Watches per Year for a State</td>
+<td>This plot presents a summary of the number of year to date watches issued by the Storm Prediction Center and the percentage of those watches that at least touched the given state, county warning area, or fema region.</td>
+</tr>
+<tr class="odd">
+<td>210</td>
+<td>Text Product Frequency Maps</td>
+<td>This application generates a map of the per WFO office usage of a given text product identifier based on unofficial IEM archives of NWS Text Product data.</td>
+</tr>
+<tr class="even">
+<td>235</td>
+<td>Text Product Issuance Counts by Month + Year</td>
+<td>This autoplot presents the total number of text products issued by UTC month and year.</td>
+</tr>
+<tr class="odd">
+<td>261</td>
+<td>Text Product Issuance Heatmap by Hour / Day</td>
+<td>This chart presents a heatmap of the issuance hour of a given NWS Text Product.</td>
+</tr>
+<tr class="even">
+<td>48</td>
+<td>Time of Day Frequency for Given Warning / UGC</td>
+<td>For a given watch/warning/advisory type and forecast zone, what is the frequency by time of day that the product was valid.</td>
+</tr>
+<tr class="odd">
+<td>80</td>
+<td>Time Duration of a Watch/Warning/Advisory for a UGC/WFO</td>
+<td>This plot presents the accumulated frequency of duration for a given NWS VTEC Watch, Warning, Advisory product.</td>
+</tr>
+<tr class="even">
+<td>243</td>
+<td>Top 10 VTEC Event Days/Multi-Day by Year/Month</td>
+<td>This autoplot prints out the top 10 dates for number of VTEC events issued.</td>
+</tr>
+<tr class="odd">
+<td>101</td>
+<td>Top 25 Most Frequent VTEC Products by Office/NWS</td>
+<td>This chart displays the relative frequency of VTEC products.</td>
+</tr>
+<tr class="even">
+<td>259</td>
+<td>UGC Geometry Change Diagnostic</td>
+<td>This tool generates a diagnostic plot of how a given NWS UGC geometry has changed over time.</td>
+</tr>
+<tr class="odd">
+<td>56</td>
+<td>Weekly/Daily/Monthly Frequency of a Watch/Warning/Advisory</td>
+<td>This chart shows the time partitioned frequency of having at least one watch/warning/advisory (WWA) issued by the Weather Forecast Office (top plot) and the overall number of WWA issued events (bottom plot).</td>
+</tr>
+<tr class="even">
+<td>109 ★</td>
+<td>WFO / State VTEC Event Counts/Time Coverage Percent/Num Days for a Given Period (map)</td>
+<td>This application generates per WFO or state maps of VTEC event counts.</td>
+</tr>
+<tr class="odd">
+<td>208</td>
+<td>WFO VTEC Single Event Map Plot (map)</td>
+<td>This application generates a map showing the coverage of a given VTEC alert.</td>
+</tr>
+<tr class="even">
+<td>90</td>
+<td>UGC or Polygon SBW Statistics for Watch/Warning/Advisory by state/wfo</td>
+<td>This application has a considerable and likely confusing amount of configuration options.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tall-towers-plots" class="level2">
+<h2 class="anchored" data-anchor-id="tall-towers-plots">Tall Towers Plots</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>q</th>
+<th>Title</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>158</td>
+<td>Tall Towers - 1 Second Interval Time Series</td>
+<td>This plot presents one second data from the Iowa Atmospheric Observatory Tall-Towers sites overseen by Dr Gene Takle.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="upper-air-raob-sounding-plots" class="level2">
+<h2 class="anchored" data-anchor-id="upper-air-raob-sounding-plots">Upper Air / RAOB Sounding Plots</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>q</th>
+<th>Title</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>198</td>
+<td>Monthly Max/Min/Avgs for Sounding Parameter or Variable at Given Level</td>
+<td>This plot presents a simple average of a given sounding variable of your choice.</td>
+</tr>
+<tr class="even">
+<td>150</td>
+<td>Single Sounding Mandatory Level Percentile Ranks</td>
+<td>This plot presents percentiles of observations from a given sounding profile against the long term record for the site.</td>
+</tr>
+<tr class="odd">
+<td>212</td>
+<td>Sounding Parameter / Variable Yearly Timeseries</td>
+<td>This plot presents the daily climatology range of a sounding variable along with a given year’s values.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="miscellaneous" class="level2">
+<h2 class="anchored" data-anchor-id="miscellaneous">Miscellaneous</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>q</th>
+<th>Title</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>226</td>
+<td>Center Weather Advisory (CWA) Map</td>
+<td>This plot is not meant for interactive use, but a backend for CWA plots.</td>
+</tr>
+<tr class="even">
+<td>257</td>
+<td>HRRR Comprehensive Climate Index (CCI)</td>
+<td>This tool plots the Comprehensive Climate Index (CCI) based on HRRR model data.</td>
+</tr>
+<tr class="odd">
+<td>221</td>
+<td>HRRR Time-Lagged Ensemble Reflectivity Plot</td>
+<td>The NCEP deterministic HRRR model forecast produces a post processed field that is meant to resemble RADAR reflectivity.</td>
+</tr>
+<tr class="even">
+<td>242</td>
+<td>Local Storm Report (LSR) Simple Map</td>
+<td>Presently, this autoplot is a backend for generating Local Storm Report social media graphics.</td>
+</tr>
+<tr class="odd">
+<td>254</td>
+<td>NEXRAD Level III Latency over NOAAPort</td>
+<td>Map of NEXRAD Level III Latencies over NOAAPort or Realtime-ness.</td>
+</tr>
+<tr class="even">
+<td>227</td>
+<td>NWEM / NWS Non-VTEC Products containing a polygon</td>
+<td>This plot is not meant for interactive use, but a backend for NWEM plots.</td>
+</tr>
+<tr class="odd">
+<td>236</td>
+<td>PIREP Daily Counts by ARTCC / Alaska Zone</td>
+<td>This autoplot presents a time series of UTC daily PIREP totals by ARTCC or Alaska Zone.</td>
+</tr>
+<tr class="even">
+<td>220</td>
+<td>SPC Convective / Fire Weather / WPC Excessive Rainfall Outlook Graphics</td>
+<td>This app generates infographics for the Storm Prediction Center or Weather Prediction Center outlooks.</td>
+</tr>
+<tr class="odd">
+<td>217</td>
+<td>SPS Special Weather Statement Maps</td>
+<td>This plot is not meant for interactive use, but a backend for SPS plots.</td>
+</tr>
+<tr class="even">
+<td>219</td>
+<td>Terminal Aerodrome Forecast (TAF) Infographic</td>
+<td>This app generates infographics for Terminal Aerodrome Forecasts (TAF).</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./appendix-b.html" class="pagination-link" aria-label="Appendix B — Complete URL Directory">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Appendix B — Complete URL Directory</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./appendix-d.html" class="pagination-link" aria-label="Appendix D — GIS Shapefile Download Reference">
+        <span class="nav-page-text">Appendix D — GIS Shapefile Download Reference</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><em>Mastering the Mesonet</em> by Jonathan Sailor</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

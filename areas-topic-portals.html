@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Chapter 5 — Areas: Topic Portals – Mastering the Mesonet</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./datasets.html" rel="next">
+<link href="./apps-and-autoplot.html" rel="prev">
+<link href="./cover.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4fe068456549985ace168f4cf243164b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-a3ef567bd667b203af851dd14653e938.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4fe068456549985ace168f4cf243164b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-fb6658828b4a503c681649acaf155b6b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ecf30f70ec42f4caa62f9adf73cd2649.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-fb6658828b4a503c681649acaf155b6b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./cover.png" alt="Mastering the Mesonet" class="navbar-logo light-content">
+    <img src="./cover.png" alt="Mastering the Mesonet" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Mastering the Mesonet</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./apps-and-autoplot.html">Part II — Tools and Applications</a></li><li class="breadcrumb-item"><a href="./areas-topic-portals.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 5 — Areas: Topic Portals</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Understanding the IEM</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./what-is-the-iem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1 — What Is the IEM?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./station-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 2 — Station Networks: The Foundation of Everything</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./current-conditions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 3 — Current Conditions: What’s Happening Right Now</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Tools and Applications</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps-and-autoplot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 4 — Apps: IEM’s Interactive Tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./areas-topic-portals.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 5 — Areas: Topic Portals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datasets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 6 — Datasets: The Full Archive Explained</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nws-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 7 — NWS Data: Warnings, Forecasts, and Official Products</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Data Access and Quality</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./downloading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 8 — Downloading Data: Every Portal Explained</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webcams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 9 — Webcams</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 10 — Understanding Data Quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./putting-it-all-together.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 11 — Getting the Most Out of IEM: Putting It All Together</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Back Matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Network Quick Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Complete URL Directory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Autoplot Chart Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — GIS Shapefile Download Reference</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-archive-mainpage" id="toc-the-archive-mainpage" class="nav-link active" data-scroll-target="#the-archive-mainpage">The Archive Mainpage</a>
+  <ul class="collapse">
+  <li><a href="#the-raw-file-archive" id="toc-the-raw-file-archive" class="nav-link" data-scroll-target="#the-raw-file-archive">The Raw File Archive</a></li>
+  <li><a href="#nws-text-products-archive" id="toc-nws-text-products-archive" class="nav-link" data-scroll-target="#nws-text-products-archive">NWS Text Products Archive</a></li>
+  <li><a href="#bufkit-and-sounding-archives" id="toc-bufkit-and-sounding-archives" class="nav-link" data-scroll-target="#bufkit-and-sounding-archives">BUFKIT and Sounding Archives</a></li>
+  <li><a href="#what-the-archive-mainpage-links-out-to" id="toc-what-the-archive-mainpage-links-out-to" class="nav-link" data-scroll-target="#what-the-archive-mainpage-links-out-to">What the Archive Mainpage Links Out To</a></li>
+  </ul></li>
+  <li><a href="#the-gis-mainpage" id="toc-the-gis-mainpage" class="nav-link" data-scroll-target="#the-gis-mainpage">The GIS Mainpage</a>
+  <ul class="collapse">
+  <li><a href="#nexrad-mosaics-the-iems-biggest-gis-product" id="toc-nexrad-mosaics-the-iems-biggest-gis-product" class="nav-link" data-scroll-target="#nexrad-mosaics-the-iems-biggest-gis-product">NEXRAD Mosaics: The IEM’s Biggest GIS Product</a></li>
+  <li><a href="#goes-satellite-gis-products" id="toc-goes-satellite-gis-products" class="nav-link" data-scroll-target="#goes-satellite-gis-products">GOES Satellite GIS Products</a></li>
+  <li><a href="#the-radmap-api" id="toc-the-radmap-api" class="nav-link" data-scroll-target="#the-radmap-api">The RadMap API</a></li>
+  <li><a href="#gis-data-downloads" id="toc-gis-data-downloads" class="nav-link" data-scroll-target="#gis-data-downloads">GIS Data Downloads</a></li>
+  </ul></li>
+  <li><a href="#drought-monitoring" id="toc-drought-monitoring" class="nav-link" data-scroll-target="#drought-monitoring">Drought Monitoring</a></li>
+  <li><a href="#ag-weatherclimate-info" id="toc-ag-weatherclimate-info" class="nav-link" data-scroll-target="#ag-weatherclimate-info">Ag Weather/Climate Info</a>
+  <ul class="collapse">
+  <li><a href="#the-isu-agclimate-network" id="toc-the-isu-agclimate-network" class="nav-link" data-scroll-target="#the-isu-agclimate-network">The ISU AgClimate Network</a></li>
+  <li><a href="#soil-temperature-maps-and-probabilities" id="toc-soil-temperature-maps-and-probabilities" class="nav-link" data-scroll-target="#soil-temperature-maps-and-probabilities">Soil Temperature Maps and Probabilities</a></li>
+  <li><a href="#the-broader-ag-weather-portal" id="toc-the-broader-ag-weather-portal" class="nav-link" data-scroll-target="#the-broader-ag-weather-portal">The Broader Ag Weather Portal</a></li>
+  </ul></li>
+  <li><a href="#what-the-areas-menu-does-not-contain" id="toc-what-the-areas-menu-does-not-contain" class="nav-link" data-scroll-target="#what-the-areas-menu-does-not-contain">What the Areas Menu Does Not Contain</a></li>
+  <li><a href="#what-to-watch-out-for" id="toc-what-to-watch-out-for" class="nav-link" data-scroll-target="#what-to-watch-out-for">What to Watch Out For</a></li>
+  <li><a href="#key-urls-chapter-5" id="toc-key-urls-chapter-5" class="nav-link" data-scroll-target="#key-urls-chapter-5">Key URLs — Chapter 5</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./apps-and-autoplot.html">Part II — Tools and Applications</a></li><li class="breadcrumb-item"><a href="./areas-topic-portals.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 5 — Areas: Topic Portals</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch05" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 5 — Areas: Topic Portals</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The Areas menu is the IEM’s subject-matter navigation layer — not a collection of tools, but a set of entry points organized around what you are trying to do rather than what kind of data you are looking at. Where the Networks menu asks “which observing network?”, Areas asks “which topic?”: climate, archive, GIS, drought, or agriculture. Each entry in the menu opens into a substantially different part of the site, and some of them open into entire sub-systems that could support a chapter on their own. This chapter maps the territory.</p>
+<p>The Areas menu currently has eight entries: Ag Weather/Climate Info, Archive Mainpage, Climate Mainpage, Current Mainpage, Drought, GIS Mainpage, NWS Mainpage, and Severe Weather Mainpage. Current Mainpage and Severe Weather Mainpage were covered in Chapter 3, and NWS Mainpage anchors Chapter 7. What remains — the Archive, GIS, Drought, and Ag/Climate portals — is the subject of this chapter.</p>
+<section id="the-archive-mainpage" class="level2">
+<h2 class="anchored" data-anchor-id="the-archive-mainpage">The Archive Mainpage</h2>
+<p><a href="https://mesonet.agron.iastate.edu/archive/">mesonet.agron.iastate.edu/archive/</a></p>
+<p>The Archive Mainpage is worth understanding as a concept before you start clicking into it. It is not primarily an interface — it is an annotated directory. The IEM uses it as a curated index of archival resources, both internal (hosted at Iowa State) and external (third-party archives the team considers worth pointing to). If you are trying to find raw historical data and you do not know whether the IEM has it, this is the place to start your search.</p>
+<section id="the-raw-file-archive" class="level3">
+<h3 class="anchored" data-anchor-id="the-raw-file-archive">The Raw File Archive</h3>
+<p>The deepest layer of the IEM’s own archive is the flat-file tree at <a href="https://mesonet.agron.iastate.edu/archive/data/">mesonet.agron.iastate.edu/archive/data/</a>. It is organized by UTC date: <code>/archive/data/YYYY/MM/DD/</code>. Within each date directory are subdirectories for different data types — <code>GIS/uscomp/</code> for NEXRAD composite files, <code>GIS/sat/</code> for GOES satellite products, <code>bufkit/</code> for model point soundings, <code>text/</code> for NWS text products, and others. The directory schema is documented at <a href="https://mesonet.agron.iastate.edu/archive/schema.php">mesonet.agron.iastate.edu/archive/schema.php</a>, which is a useful reference before you start navigating the tree directly.</p>
+<p>The raw file archive is how you get data that is not available through any download portal or API endpoint. If you want the actual NEXRAD base reflectivity composite GeoTIFF for a specific hour during a specific event, it is in here. If you want the raw METAR observations for all ASOS stations in their original text format, that is in <code>/archive/raw/</code> organized by network. The trade-off is that navigating raw files requires knowing what you are looking for — there is no form to fill out, just directory trees.</p>
+<p>For the IEM’s NEXRAD archive specifically: composite reflectivity in GIS-friendly raster format goes back to 1997, making it one of the longer continuous radar archives available at no cost. The individual station NIDS products for the seven Iowa-coverage radars (DMX, DVN, OAX, FSD, ARX, MPX, EAX) are archived back to approximately mid-2002, with base reflectivity going back further. If you need Level II (full-resolution, dual-polarization) files, those are not hosted at the IEM — you want the Amazon S3 NEXRAD Level II archive, which the Archive Mainpage links to directly.</p>
+</section>
+<section id="nws-text-products-archive" class="level3">
+<h3 class="anchored" data-anchor-id="nws-text-products-archive">NWS Text Products Archive</h3>
+<p>The IEM archives an enormous volume of NWS text products — essentially everything transmitted on NOAAPORT going back to the mid-2000s. The dedicated text archive is covered in depth in Chapter 7, but the Archive Mainpage links to it and serves as the entry point for users who arrive from the “what historical data exists” direction. Key things the text archive contains: AFDs, LSRs, CLIs, CFRs, METs, TAFs, hydrologic text products, and the full record of watches, warnings, and advisories. All of it is searchable by AWIPS identifier (PIL), WFO, and date.</p>
+</section>
+<section id="bufkit-and-sounding-archives" class="level3">
+<h3 class="anchored" data-anchor-id="bufkit-and-sounding-archives">BUFKIT and Sounding Archives</h3>
+<p>The Archive Mainpage lists two sounding-related resources worth knowing about. BUFKIT point sounding archives for Iowa locations (and later for many more sites via MTarchive) start from January 2006 and run through the present via <a href="https://mtarchive.geol.iastate.edu/">mtarchive.geol.iastate.edu</a>. MTarchive, maintained at Iowa State’s geology department, is a companion archive that holds model data (GFS, NAM, RAP, RUC, ETA going back to 2001 for some products) in GEMPAK format. If you work with BUFKIT for model sounding analysis, MTarchive is the source you want for anything before the current operational archive.</p>
+<p>The IEM’s own sounding archive for upper-air RAOB data lives at <a href="https://mesonet.agron.iastate.edu/archive/raob/">mesonet.agron.iastate.edu/archive/raob/</a>, with a listing interface at <a href="https://mesonet.agron.iastate.edu/archive/raob/list.phtml">/archive/raob/list.phtml</a>. The RAOB archive will be covered more thoroughly in Chapter 6 under Datasets, but it belongs in the archive discussion as one of the IEM’s genuinely deep historical resources.</p>
+</section>
+<section id="what-the-archive-mainpage-links-out-to" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-archive-mainpage-links-out-to">What the Archive Mainpage Links Out To</h3>
+<p>One of the more useful things about this page is its curated list of external archives. The IEM has no interest in reinventing resources that already exist elsewhere — the Archive Mainpage is honest about what is better found at NOAA, NCEI, Unidata, or elsewhere. Current external links include the USGS Instantaneous Data Archive (historical river gauge records), the NOAA NOMADS model data archive, the WPC daily weather map archive going back to 1872, and NCEI’s severe weather data inventory. These links are maintained by the IEM team and, unlike a general web search, represent resources they have personally used and found reliable.</p>
+<hr>
+</section>
+</section>
+<section id="the-gis-mainpage" class="level2">
+<h2 class="anchored" data-anchor-id="the-gis-mainpage">The GIS Mainpage</h2>
+<p><a href="https://mesonet.agron.iastate.edu/GIS/">mesonet.agron.iastate.edu/GIS/</a></p>
+<p>The GIS Mainpage is the hub for spatial data services at the IEM. If you work with any GIS platform — QGIS, ArcGIS, Google Earth, Gibson Ridge, or anything that can consume WMS, WFS, or TMS layers — this is where you find out what the IEM can feed into it. The page is organized around a simple premise: the IEM handles a lot of spatially referenced data, and most of that data can be served in standard GIS formats rather than proprietary ones.</p>
+<section id="nexrad-mosaics-the-iems-biggest-gis-product" class="level3">
+<h3 class="anchored" data-anchor-id="nexrad-mosaics-the-iems-biggest-gis-product">NEXRAD Mosaics: The IEM’s Biggest GIS Product</h3>
+<p>The single highest-traffic GIS product the IEM produces is its NEXRAD composite mosaic. The IEM has been generating GIS-friendly radar mosaics since 2003 — first the 4-bit N0R product, then the 8-bit N0Q composite added in 2010 when the NWS moved to higher-resolution imagery. The current operational mosaic uses N0Q (base reflectivity) and is available in multiple formats: as static GeoTIFFs in the archive tree, as WMS (Web Map Service) layers at <a href="https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0q.cgi">mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0q.cgi</a>, and as TMS tiles suitable for slippy-map web applications.</p>
+<p>The temporal WMS endpoints are particularly powerful: the Historical CONUS NEXRAD Base Reflectivity WMS-T service lets a WMS client request any archived radar composite back to 1997 by specifying a timestamp in the request. For a GIS user doing post-event analysis, this means you can overlay archived radar data on any spatial context — county polygons, road networks, station locations, warning polygons — without downloading and processing raw files. The IEM’s NEXRAD mosaic documentation at <a href="https://mesonet.agron.iastate.edu/docs/nexrad_mosaic/">mesonet.agron.iastate.edu/docs/nexrad_mosaic/</a> explains the production chain, the color tables, and the limitations of each product version.</p>
+<p>The RadView application at <a href="https://mesonet.agron.iastate.edu/GIS/radview.phtml">/GIS/radview.phtml</a> is the older interface for accessing NEXRAD data in GIS format — it predates IEM One and Time Machine and serves primarily as a reference page for the WMS endpoint URLs and TMS tile server addresses. If you want to configure a GIS client to consume live or archived IEM radar, this is where you find the connection strings.</p>
+</section>
+<section id="goes-satellite-gis-products" class="level3">
+<h3 class="anchored" data-anchor-id="goes-satellite-gis-products">GOES Satellite GIS Products</h3>
+<p>The IEM processes GOES-East imagery from the GOES-R/S series into GIS-ready formats. The GOES products page at <a href="https://mesonet.agron.iastate.edu/GIS/goes.phtml">/GIS/goes.phtml</a> documents the current product suite: the imagery is sourced from Unidata NIMAGE products, stored in a geostationary satellite projection, and served as WMS layers. All 16 GOES-East channels are available, both for CONUS and sector views, via the WMS at <code>https://mesonet.agron.iastate.edu/cgi-bin/wms/goes_east.cgi</code>. The same structure exists for GOES-West.</p>
+<p>The GOES archive is organized by UTC date in the same flat-file tree as the radar archive: <code>/archive/data/YYYY/MM/DD/GIS/sat/</code>. Today’s satellite files are accessible from the GOES products page with the path pattern documented there. For anyone doing multi-source overlay analysis — radar, satellite, surface observations, and warning polygons simultaneously in a GIS — the IEM’s combination of archived products accessible via standard OGC services is genuinely hard to match elsewhere.</p>
+</section>
+<section id="the-radmap-api" class="level3">
+<h3 class="anchored" data-anchor-id="the-radmap-api">The RadMap API</h3>
+<p><a href="https://mesonet.agron.iastate.edu/GIS/radmap_api.phtml">mesonet.agron.iastate.edu/GIS/radmap_api.phtml</a></p>
+<p>The RadMap API is one of the IEM’s more remarkable hidden tools. It is a map-generation service that takes a URL with parameters describing what you want — a geographic bounding box, a timestamp, and a set of layers — and returns a rendered map image. The layers available include NEXRAD reflectivity, NWS warning polygons (current and archived storm-based warnings), SPC watches, county outlines, state outlines, and CWAS.</p>
+<p>A RadMap URL looks like this:</p>
+<pre><code>https://mesonet.agron.iastate.edu/GIS/radmap.php?
+  ts=20241115_1930&amp;
+  width=640&amp;height=480&amp;
+  tz=EST&amp;
+  bbox=-80.5,39.5,-75.5,42.5&amp;
+  layers[]=uscounties&amp;
+  layers[]=nexrad&amp;
+  layers[]=sbw</code></pre>
+<p>That URL would produce a 640×480 map of the central Pennsylvania region at 7:30 PM Eastern on November 15, 2024, showing county boundaries, NEXRAD composite reflectivity, and storm-based warning polygons — as a static PNG, directly embeddable in a forum post or web page. For the mid-Atlantic region, the bounding box above covers essentially everything from the Harrisburg CTP WFO’s area.</p>
+<p>This is the tool that enables the animated radar loops embedded in many weather forum posts. The IEM Radar Warnings page in the GIS section generates these loops at user-specified bounding boxes and time ranges, producing animated GIFs directly. The interface for this is at <a href="https://mesonet.agron.iastate.edu/GIS/apps/rview/warnings.phtml">/GIS/apps/rview/warnings.phtml</a>.</p>
+</section>
+<section id="gis-data-downloads" class="level3">
+<h3 class="anchored" data-anchor-id="gis-data-downloads">GIS Data Downloads</h3>
+<p>Beyond the live services, the GIS section offers several download products worth knowing about:</p>
+<p><strong>GeoTIFF rasters</strong> — archived radar and analysis products in GeoTIFF format are accessible from <code>/GIS/tiff</code> and via the rasters page at <a href="https://mesonet.agron.iastate.edu/GIS/rasters.php">/GIS/rasters.php</a>. The metadata on how to interpret the raster values (the lookup tables for converting pixel values to dBZ for radar, or to temperature units for analysis products) is documented at the Raster Lookup Tables page linked from the GIS mainpage.</p>
+<p><strong>COOP GIS applications</strong> — the <code>/GIS/apps/coop/</code> sub-section contains duration plot applications that generate maps of COOP-derived statistics for user-specified date ranges. You select a state, a variable (temperature, precipitation), a start and end date, and the application computes the period totals for all stations in the network and produces both a rendered map and a GIS-importable CSV of station values. This is a direct path to getting spatially organized COOP summary statistics without touching the download portals.</p>
+<p><strong>Freeze and Warning viewers</strong> — the Freeze Map at <a href="https://mesonet.agron.iastate.edu/GIS/apps/iem/freeze.phtml">/GIS/apps/iem/freeze.phtml</a> maps the current freeze status and first/last freeze date observations across the ASOS network, useful in the shoulder seasons. The Warnings Viewer at <a href="https://mesonet.agron.iastate.edu/GIS/apps/rview/warnings.phtml">/GIS/apps/rview/warnings.phtml</a> and Watches Viewer at <a href="https://mesonet.agron.iastate.edu/GIS/apps/rview/watch.phtml">/GIS/apps/rview/watch.phtml</a> are the interactive map-based alternatives to the VTEC browser covered in Chapter 7, useful when you want a visual map interface rather than a search form.</p>
+<p><strong>NEXRAD by Year</strong> — <a href="https://mesonet.agron.iastate.edu/GIS/rad-by-year-fe.phtml">/GIS/rad-by-year-fe.phtml</a> lets you compare radar mosaics for the same geographic area and same clock time across multiple years simultaneously. Want to see what the composite reflectivity looked like at 6 PM on November 15 across the last twenty years? This is the tool. It is more specialized than Time Machine but produces a more direct visual comparison of the same meteorological setup across years.</p>
+<hr>
+</section>
+</section>
+<section id="drought-monitoring" class="level2">
+<h2 class="anchored" data-anchor-id="drought-monitoring">Drought Monitoring</h2>
+<p><a href="https://mesonet.agron.iastate.edu/dm/">mesonet.agron.iastate.edu/dm/</a></p>
+<p>The IEM’s Drought Monitoring portal is a focused section rather than a large tool suite. Its primary function is to provide access to US Drought Monitor data — the weekly classification maps that categorize drought severity from D0 (Abnormally Dry) through D4 (Exceptional Drought) — in formats and contexts the IEM can connect to its own observational data.</p>
+<p>The USDM is produced jointly by the National Drought Mitigation Center, NOAA, and the USDA, and is released every Thursday. The IEM archives these releases and provides GIS download access to current and historical shapefiles. The current Drought Monitor layer is also available as a WMS endpoint for GIS integration — useful when you want to overlay drought classification on the same map as station observations or radar.</p>
+<p>The IEM’s value-add here is primarily contextual: placing drought classification alongside the same station’s precipitation record, CDD/HDD tallies, and departure-from-normal data that live in the same system. An Autoplot chart showing a station’s year-to-date precipitation departure against the weekly drought classification trend is the kind of combined view that requires no special API work — you can produce it by combining Autoplot chart q=172 (YTD precipitation) with drought awareness from this portal.</p>
+<hr>
+</section>
+<section id="ag-weatherclimate-info" class="level2">
+<h2 class="anchored" data-anchor-id="ag-weatherclimate-info">Ag Weather/Climate Info</h2>
+<p><a href="https://mesonet.agron.iastate.edu/agweather/">mesonet.agron.iastate.edu/agweather/</a></p>
+<p>The Ag Weather section is where the IEM’s Iowa State roots show most clearly. A significant fraction of the site’s funding and operational rationale comes from agricultural applications, and this section reflects that. But even if you have no interest in corn or soybeans, the Ag Weather and AgClimate sections contain tools that are genuinely useful for any weather analyst who cares about soil conditions, phenology, or growing-season climate analysis.</p>
+<section id="the-isu-agclimate-network" class="level3">
+<h3 class="anchored" data-anchor-id="the-isu-agclimate-network">The ISU AgClimate Network</h3>
+<p>The core of this section is the Iowa State University Agricultural Climate Network, a set of automated weather stations at Iowa State research farms that have been operating since 1986. The AgClimate stations are full-featured: they measure standard atmospheric variables plus soil temperature at multiple depths (2-inch, 4-inch, 8-inch, and deeper at some sites) and volumetric soil moisture. The data is available in daily and hourly formats going back to the network’s inception.</p>
+<p>For a weather enthusiast, the soil temperature data is the most useful variable here. First and last freeze probability is one application — but more interesting for mesoscale analysis is how soil temperature modulates sensible heat flux and influences the surface energy budget during spring and fall transitions. The 4-inch soil temperature in particular tracks the transition between frozen and thawed soil with a lag that is valuable for interpreting precipitation type and snowmelt timing.</p>
+<p>The AgClimate data download is at <a href="https://mesonet.agron.iastate.edu/agclimate/hist/dailyRequest.php">mesonet.agron.iastate.edu/agclimate/hist/dailyRequest.php</a> for daily summaries and <a href="https://mesonet.agron.iastate.edu/agclimate/hist/hourlyRequest.php">/agclimate/hist/hourlyRequest.php</a> for hourly. Coverage is Iowa-focused; these stations are not spread across Pennsylvania. But the methodology and data structure are the same as what you would want if your state had a comparable network.</p>
+</section>
+<section id="soil-temperature-maps-and-probabilities" class="level3">
+<h3 class="anchored" data-anchor-id="soil-temperature-maps-and-probabilities">Soil Temperature Maps and Probabilities</h3>
+<p>The soil temperature display maps at <a href="https://mesonet.agron.iastate.edu/agclimate/soilt.php">/agclimate/soilt.php</a> show current observations across the AgClimate network for any selected depth. The soil temperature probability tool at <a href="https://mesonet.agron.iastate.edu/agclimate/soilt-prob.php">/agclimate/soilt-prob.php</a> lets you ask when a station’s soil temperature at a given depth has historically reached a given threshold — useful for phenology questions like when to expect the first significant thaw at root depth or when late-season soil cooling drops below 40°F. The soil moisture time series application at <a href="https://mesonet.agron.iastate.edu/agclimate/smts.php">/agclimate/smts.php</a> provides the volumetric moisture data across the network for any date range.</p>
+</section>
+<section id="the-broader-ag-weather-portal" class="level3">
+<h3 class="anchored" data-anchor-id="the-broader-ag-weather-portal">The Broader Ag Weather Portal</h3>
+<p>The Ag Weather entry in the Areas menu leads to <a href="https://mesonet.agron.iastate.edu/agweather/">/agweather/</a>, which is a portal page linking to several additional resources: the pest forecasting and GDD maps covered in Chapter 4, the evapotranspiration analysis, and the ISUSM (ISU Soil Moisture) network metadata. For users primarily interested in Pennsylvania weather, most of these resources are Iowa-specific in their observational depth but the conceptual framework — and the Autoplot charts that draw on AgClimate variables — works wherever the underlying data exists.</p>
+<hr>
+</section>
+</section>
+<section id="what-the-areas-menu-does-not-contain" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-areas-menu-does-not-contain">What the Areas Menu Does Not Contain</h2>
+<p>A practical note before leaving this chapter: the Climate Mainpage at <a href="https://mesonet.agron.iastate.edu/climate/">/climate/</a> is listed in the Areas menu but functions primarily as a navigation hub linking to the COOP, Climodat, and IEM Reanalysis tools covered in Chapters 2, 4, and 6 respectively. It is not a tool in itself — if you arrive there expecting a distinct application, you will find a menu of things covered elsewhere. Think of it as a bookmark for users who approach the site from the climate-analysis angle and want a curated set of entry points.</p>
+<p>Similarly, the NWS Mainpage at <a href="https://mesonet.agron.iastate.edu/nws/">/nws/</a> is listed in both Areas and the NWS Data menu. It consolidates the warning archive, text product search, river summary tools, and the IEM Cow verification application. Since that section has enough depth to anchor Chapter 7, the discussion here stops at noting that it exists and pointing forward.</p>
+<hr>
+</section>
+<section id="what-to-watch-out-for" class="level2">
+<h2 class="anchored" data-anchor-id="what-to-watch-out-for">What to Watch Out For</h2>
+<p><strong>The Archive raw file tree is not a backup for disappeared portal data.</strong> If a specific observation does not appear in a download portal result, it is not necessarily in the raw file archive either. The raw files represent the IEM’s original ingest stream, which has had gaps and processing failures over the years just like any operational system. The absence of data in a portal is not always resolvable by going to the raw archive — sometimes the data simply was not ingested.</p>
+<p><strong>GIS services have no SLA.</strong> The IEM’s WMS and TMS services are provided without warranty and have changed over the years. The N0R mosaic WMS, for example, was updated when the IEM transitioned from N0R to N0Q in 2021. If you build a workflow against one of these endpoints and it breaks, the RadMap API documentation and the NEXRAD mosaic documentation page are the first places to check for what changed.</p>
+<p><strong>The AgClimate archive starts in 1986 — but not all stations do.</strong> The Iowa State soil moisture network has grown over time. If you are building a long climatological analysis on soil temperature, check when each station’s record actually starts rather than assuming the full 1986-present span. The metadata page at <a href="https://mesonet.agron.iastate.edu/agclimate/info.phtml">/agclimate/info.phtml</a> lists the active stations and their archive start dates.</p>
+<p><strong>The Drought Monitor section does not contain real-time station data.</strong> The drought classification is updated weekly and represents an expert synthesis, not an automated product. Do not expect it to reflect last night’s rainfall; the USDM process has a deliberate lag built in.</p>
+<hr>
+</section>
+<section id="key-urls-chapter-5" class="level2">
+<h2 class="anchored" data-anchor-id="key-urls-chapter-5">Key URLs — Chapter 5</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Page</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Archive Mainpage</td>
+<td><a href="https://mesonet.agron.iastate.edu/archive/">mesonet.agron.iastate.edu/archive/</a></td>
+</tr>
+<tr class="even">
+<td>Archive Data Tree</td>
+<td><a href="https://mesonet.agron.iastate.edu/archive/data/">mesonet.agron.iastate.edu/archive/data/</a></td>
+</tr>
+<tr class="odd">
+<td>Archive Directory Schema</td>
+<td><a href="https://mesonet.agron.iastate.edu/archive/schema.php">mesonet.agron.iastate.edu/archive/schema.php</a></td>
+</tr>
+<tr class="even">
+<td>Raw Network Data Archive</td>
+<td><a href="https://mesonet.agron.iastate.edu/archive/raw/">mesonet.agron.iastate.edu/archive/raw/</a></td>
+</tr>
+<tr class="odd">
+<td>RAOB Sounding Archive</td>
+<td><a href="https://mesonet.agron.iastate.edu/archive/raob/">mesonet.agron.iastate.edu/archive/raob/</a></td>
+</tr>
+<tr class="even">
+<td>RAOB Listing</td>
+<td><a href="https://mesonet.agron.iastate.edu/archive/raob/list.phtml">mesonet.agron.iastate.edu/archive/raob/list.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>GIS Mainpage</td>
+<td><a href="https://mesonet.agron.iastate.edu/GIS/">mesonet.agron.iastate.edu/GIS/</a></td>
+</tr>
+<tr class="even">
+<td>NEXRAD Mosaic Documentation</td>
+<td><a href="https://mesonet.agron.iastate.edu/docs/nexrad_mosaic/">mesonet.agron.iastate.edu/docs/nexrad_mosaic/</a></td>
+</tr>
+<tr class="odd">
+<td>GOES GIS Products</td>
+<td><a href="https://mesonet.agron.iastate.edu/GIS/goes.phtml">mesonet.agron.iastate.edu/GIS/goes.phtml</a></td>
+</tr>
+<tr class="even">
+<td>NEXRAD RadView</td>
+<td><a href="https://mesonet.agron.iastate.edu/GIS/radview.phtml">mesonet.agron.iastate.edu/GIS/radview.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>RadMap API</td>
+<td><a href="https://mesonet.agron.iastate.edu/GIS/radmap_api.phtml">mesonet.agron.iastate.edu/GIS/radmap_api.phtml</a></td>
+</tr>
+<tr class="even">
+<td>Radar + Warnings Viewer</td>
+<td><a href="https://mesonet.agron.iastate.edu/GIS/apps/rview/warnings.phtml">mesonet.agron.iastate.edu/GIS/apps/rview/warnings.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>Watches Viewer</td>
+<td><a href="https://mesonet.agron.iastate.edu/GIS/apps/rview/watch.phtml">mesonet.agron.iastate.edu/GIS/apps/rview/watch.phtml</a></td>
+</tr>
+<tr class="even">
+<td>COOP GIS Duration Apps</td>
+<td><a href="https://mesonet.agron.iastate.edu/GIS/apps/coop/">mesonet.agron.iastate.edu/GIS/apps/coop/</a></td>
+</tr>
+<tr class="odd">
+<td>Freeze Map</td>
+<td><a href="https://mesonet.agron.iastate.edu/GIS/apps/iem/freeze.phtml">mesonet.agron.iastate.edu/GIS/apps/iem/freeze.phtml</a></td>
+</tr>
+<tr class="even">
+<td>NEXRAD by Year</td>
+<td><a href="https://mesonet.agron.iastate.edu/GIS/rad-by-year-fe.phtml">mesonet.agron.iastate.edu/GIS/rad-by-year-fe.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>GeoTIFF Rasters</td>
+<td><a href="https://mesonet.agron.iastate.edu/GIS/rasters.php">mesonet.agron.iastate.edu/GIS/rasters.php</a></td>
+</tr>
+<tr class="even">
+<td>Drought Monitoring</td>
+<td><a href="https://mesonet.agron.iastate.edu/dm/">mesonet.agron.iastate.edu/dm/</a></td>
+</tr>
+<tr class="odd">
+<td>Ag Weather Portal</td>
+<td><a href="https://mesonet.agron.iastate.edu/agweather/">mesonet.agron.iastate.edu/agweather/</a></td>
+</tr>
+<tr class="even">
+<td>AgClimate Network</td>
+<td><a href="https://mesonet.agron.iastate.edu/agclimate/">mesonet.agron.iastate.edu/agclimate/</a></td>
+</tr>
+<tr class="odd">
+<td>AgClimate Daily Download</td>
+<td><a href="https://mesonet.agron.iastate.edu/agclimate/hist/dailyRequest.php">mesonet.agron.iastate.edu/agclimate/hist/dailyRequest.php</a></td>
+</tr>
+<tr class="even">
+<td>AgClimate Hourly Download</td>
+<td><a href="https://mesonet.agron.iastate.edu/agclimate/hist/hourlyRequest.php">mesonet.agron.iastate.edu/agclimate/hist/hourlyRequest.php</a></td>
+</tr>
+<tr class="odd">
+<td>Soil Temperature Map</td>
+<td><a href="https://mesonet.agron.iastate.edu/agclimate/soilt.php">mesonet.agron.iastate.edu/agclimate/soilt.php</a></td>
+</tr>
+<tr class="even">
+<td>Soil Temp Probabilities</td>
+<td><a href="https://mesonet.agron.iastate.edu/agclimate/soilt-prob.php">mesonet.agron.iastate.edu/agclimate/soilt-prob.php</a></td>
+</tr>
+<tr class="odd">
+<td>Soil Moisture Time Series</td>
+<td><a href="https://mesonet.agron.iastate.edu/agclimate/smts.php">mesonet.agron.iastate.edu/agclimate/smts.php</a></td>
+</tr>
+<tr class="even">
+<td>Climate Mainpage</td>
+<td><a href="https://mesonet.agron.iastate.edu/climate/">mesonet.agron.iastate.edu/climate/</a></td>
+</tr>
+</tbody>
+</table>
+<hr>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./apps-and-autoplot.html" class="pagination-link" aria-label="Chapter 4 — Apps: IEM's Interactive Tools">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 4 — Apps: IEM’s Interactive Tools</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./datasets.html" class="pagination-link" aria-label="Chapter 6 — Datasets: The Full Archive Explained">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 6 — Datasets: The Full Archive Explained</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><em>Mastering the Mesonet</em> by Jonathan Sailor</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

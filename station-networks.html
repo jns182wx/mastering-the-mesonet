@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Chapter 2 — Station Networks: The Foundation of Everything – Mastering the Mesonet</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./current-conditions.html" rel="next">
+<link href="./what-is-the-iem.html" rel="prev">
+<link href="./cover.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4fe068456549985ace168f4cf243164b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-a3ef567bd667b203af851dd14653e938.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4fe068456549985ace168f4cf243164b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-fb6658828b4a503c681649acaf155b6b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ecf30f70ec42f4caa62f9adf73cd2649.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-fb6658828b4a503c681649acaf155b6b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./cover.png" alt="Mastering the Mesonet" class="navbar-logo light-content">
+    <img src="./cover.png" alt="Mastering the Mesonet" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Mastering the Mesonet</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./what-is-the-iem.html">Part I — Understanding the IEM</a></li><li class="breadcrumb-item"><a href="./station-networks.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 2 — Station Networks: The Foundation of Everything</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Understanding the IEM</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./what-is-the-iem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1 — What Is the IEM?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./station-networks.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 2 — Station Networks: The Foundation of Everything</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./current-conditions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 3 — Current Conditions: What’s Happening Right Now</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Tools and Applications</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apps-and-autoplot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 4 — Apps: IEM’s Interactive Tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./areas-topic-portals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 5 — Areas: Topic Portals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datasets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 6 — Datasets: The Full Archive Explained</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nws-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 7 — NWS Data: Warnings, Forecasts, and Official Products</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Data Access and Quality</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./downloading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 8 — Downloading Data: Every Portal Explained</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webcams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 9 — Webcams</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 10 — Understanding Data Quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./putting-it-all-together.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 11 — Getting the Most Out of IEM: Putting It All Together</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Back Matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Network Quick Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Complete URL Directory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Autoplot Chart Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — GIS Shapefile Download Reference</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#finding-any-station" id="toc-finding-any-station" class="nav-link active" data-scroll-target="#finding-any-station">Finding Any Station</a></li>
+  <li><a href="#asos-and-awos-the-airport-backbone" id="toc-asos-and-awos-the-airport-backbone" class="nav-link" data-scroll-target="#asos-and-awos-the-airport-backbone">ASOS and AWOS: The Airport Backbone</a></li>
+  <li><a href="#nws-coop-a-century-of-daily-observations" id="toc-nws-coop-a-century-of-daily-observations" class="nav-link" data-scroll-target="#nws-coop-a-century-of-daily-observations">NWS COOP: A Century of Daily Observations</a></li>
+  <li><a href="#cocorahs-the-precipitation-dense-network" id="toc-cocorahs-the-precipitation-dense-network" class="nav-link" data-scroll-target="#cocorahs-the-precipitation-dense-network">CoCoRaHS: The Precipitation Dense Network</a></li>
+  <li><a href="#dcphads-rivers-reservoirs-and-remote-gauges" id="toc-dcphads-rivers-reservoirs-and-remote-gauges" class="nav-link" data-scroll-target="#dcphads-rivers-reservoirs-and-remote-gauges">DCP/HADS: Rivers, Reservoirs, and Remote Gauges</a></li>
+  <li><a href="#rwis-roadway-weather-and-pavement-sensors" id="toc-rwis-roadway-weather-and-pavement-sensors" class="nav-link" data-scroll-target="#rwis-roadway-weather-and-pavement-sensors">RWIS: Roadway Weather and Pavement Sensors</a></li>
+  <li><a href="#specialty-networks" id="toc-specialty-networks" class="nav-link" data-scroll-target="#specialty-networks">Specialty Networks</a></li>
+  <li><a href="#station-metadata-and-the-network-table" id="toc-station-metadata-and-the-network-table" class="nav-link" data-scroll-target="#station-metadata-and-the-network-table">Station Metadata and the Network Table</a></li>
+  <li><a href="#key-urls-chapter-2" id="toc-key-urls-chapter-2" class="nav-link" data-scroll-target="#key-urls-chapter-2">Key URLs — Chapter 2</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./what-is-the-iem.html">Part I — Understanding the IEM</a></li><li class="breadcrumb-item"><a href="./station-networks.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 2 — Station Networks: The Foundation of Everything</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch02" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 2 — Station Networks: The Foundation of Everything</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Everything the IEM does starts with a station. A chart of daily temperature departures needs a station. A warning search needs a county or a Weather Forecast Office (WFO). A precipitation download needs to know which network you want and which observer. Before you can use any of the IEM’s tools effectively, you need to understand how it organizes the raw material — the observing stations — and what each network actually represents.</p>
+<p>The IEM ingests data from more than a dozen distinct observing networks, each with its own history, its own measurement standards, its own strengths, and its own quirks. This chapter covers the networks you will actually encounter when doing weather research: what they measure, how far back they go, where their limitations are, and how to navigate them on the IEM.</p>
+<section id="finding-any-station" class="level2">
+<h2 class="anchored" data-anchor-id="finding-any-station">Finding Any Station</h2>
+<p>Before diving into specific networks, the most important page to know is the station locator at <a href="https://mesonet.agron.iastate.edu/sites/locate.php">mesonet.agron.iastate.edu/sites/locate.php</a>. Type a city, a station ID, or a ZIP code, select a network from the dropdown, and the IEM returns a list of matching stations with their coordinates, elevation, archive start date, and a link to that station’s full data page. This is your entry point whenever you need to identify the right station ID before pulling data.</p>
+<p>If you want to browse all stations in a given network, the Network Tables page at <a href="https://mesonet.agron.iastate.edu/sites/networks.php">mesonet.agron.iastate.edu/sites/networks.php</a> lists every network the IEM tracks — from Alabama ASOS to Zimbabwe ASOS, and everything in between. For a given network you can generate the station list as an HTML table, CSV, shapefile, GEMPAK table, or MADIS table. Each station entry links to its individual station page, which shows its attributes — including things like whether it has 1-minute data, whether it has TAF forecasts, what its GHCNH identifier is for cross-referencing with NCEI, and when the archive officially begins.</p>
+<p>Station IDs on the IEM follow a few different conventions depending on the network. ASOS stations use 3-character domestic identifiers (DSM for Des Moines, MDT for Harrisburg) or the full 4-character ICAO identifiers with the K prefix (KDSM, KMDT). COOP stations use IEM-internal identifiers like IATDSM or station codes from the GHCND database (USC00######, USW000######). DCP stations use the 5-character NWS Location Identifiers (NWSLI) that appear in SHEF product headers. The station page for any station shows all the relevant identifiers in one place, which avoids a great deal of confusion when cross-referencing data between systems.</p>
+</section>
+<section id="asos-and-awos-the-airport-backbone" class="level2">
+<h2 class="anchored" data-anchor-id="asos-and-awos-the-airport-backbone">ASOS and AWOS: The Airport Backbone</h2>
+<p>The Automated Surface Observing System — ASOS — is the workhorse of the IEM for weather hobbyists. These are the automated weather stations at airports across the United States, operated jointly by the NWS, the FAA, and the Department of Defense. They report continuously, have long records, and measure the variables most users care about: temperature, dew point, wind speed and direction, visibility, ceiling, precipitation, and pressure.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Data Quality Note — ASOS Temperature Rounding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ASOS stations record temperature in whole degrees Fahrenheit internally, but transmit via the METAR format, which requires Celsius. The conversion introduces a rounding artifact: 78°F becomes 25.56°C, transmits as 26°C, then converts back to 78.8°F — which rounds to 79°F. A full degree of phantom warming can enter the record purely from the transmission pipeline.</p>
+<p>If you are doing precise temperature analysis, especially around record extremes, look for the supplemental T-group in the raw METAR feed; it carries the unrounded value. This is covered in depth in <a href="data-quality.html" class="quarto-xref"><span>Chapter 10</span></a>.</p>
+</div>
+</div>
+<p>The IEM’s ASOS mainpage is at <a href="https://mesonet.agron.iastate.edu/ASOS/">mesonet.agron.iastate.edu/ASOS/</a>. From there you can get to current conditions, recent METAR reports, monthly precipitation tables, download portals, and the 1-minute archive.</p>
+<p>A few points are worth keeping in mind before you rely heavily on ASOS data:</p>
+<p><strong>Archive depth varies considerably by station.</strong> The major airport stations — places like Des Moines (DSM, January 1928), Burlington (BRL, September 1931), Mason City (MCW, October 1940) — have records stretching back decades before ASOS hardware was even invented. That is because those stations were manually observed airports before being converted to automation. Smaller stations came online in the mid-1990s when ASOS was deployed nationally; most of those have archives starting between 1994 and 1996. When you pull ASOS data for a station, always check the archive begin date in the station metadata before assuming the record goes back as far as you need.</p>
+<p><strong>ASOS is not AWOS, and the distinction matters.</strong> The Automated Weather Observing System (AWOS) is a slightly older, less capable automated system found at smaller airports. AWOS stations generally report less frequently than ASOS, do not always report precipitation, and have less rigorous quality control. The IEM lumps ASOS and AWOS together under the same network category, but when you look at a station’s attributes you will see <code>IS_AWOS=1</code> on AWOS stations. For serious precipitation analysis, you want ASOS stations — specifically the ones with <code>HAS_PHOUR=1</code> (hourly precip bucket) or <code>HAS1MIN=1</code> (1-minute archive). Those attributes appear in the station table and on each station’s page.</p>
+<p><strong>Temperature is stored internally in whole-degree Fahrenheit.</strong> This is a design limitation of the original ASOS sensors. For most purposes it makes no difference, but if you are doing analysis that requires sub-degree temperature precision — onset of freezing at a specific threshold, for example — use the T-group from the raw METAR string when it is available. The IEM’s hourly download includes the raw METAR field, so you can parse the T-group yourself.</p>
+<p><strong>The precipitation record has a well-known gap around the ASOS transition.</strong> When ASOS replaced manual observers at airports in the early-to-mid 1990s, precipitation measurement changed. The original ASOS tipping-bucket gauges had documented problems with snowfall and light precipitation. A program to install All-Weather Precipitation Accumulation Gauges (AWPAG) at ASOS sites addressed some of these issues, but the install dates varied by station and the improvement was gradual. For precipitation analysis at ASOS stations that spans the pre- and post-automation period, treat the data on either side of that transition with awareness that the measurement method changed.</p>
+<p><strong>The 1-minute ASOS archive</strong> is one of the IEM’s more useful hidden features. The National Center for Environmental Information (NCEI) maintains a 1-minute resolution dataset for many US ASOS sites going back to approximately 2000. The IEM processes this archive daily — it is not real-time, with a delay of 18–36 hours — and makes it available for download at <a href="https://mesonet.agron.iastate.edu/request/asos/1min.phtml">mesonet.agron.iastate.edu/request/asos/1min.phtml</a> and for plotting via Autoplot chart q=211. This is the right data source when you want to look at the precise timing of a temperature drop, a pressure jump, or a precipitation onset during an event. Not every station has it, and the coverage gets thinner the further back you go, but for the past ten to fifteen years at most major ASOS sites it is quite complete.</p>
+</section>
+<section id="nws-coop-a-century-of-daily-observations" class="level2">
+<h2 class="anchored" data-anchor-id="nws-coop-a-century-of-daily-observations">NWS COOP: A Century of Daily Observations</h2>
+<p>The NWS Cooperative Observer Program — universally called COOP — is where the IEM’s real historical depth lives. These are the cooperative observer stations: human volunteers, mostly private citizens, who take daily readings of temperature and precipitation. They read a max-min thermometer once a day, measure whatever fell in the rain gauge, and call or submit it to the NWS. Some stations have been doing this continuously since the 1880s.</p>
+<p>That longevity is exactly why the data has quirks that any serious user needs to understand.</p>
+<p>The IEM’s COOP mainpage is at <a href="https://mesonet.agron.iastate.edu/COOP/">mesonet.agron.iastate.edu/COOP/</a>, and it is one of the more feature-rich network pages on the site. It gives you access to current observations, the full historical download, the normals download, freezing date statistics, snow depth duration tools, the growing season plotter, and the daily extremes table. But before using any of those, understand what the raw data actually is.</p>
+<p><strong>COOP reports are once-daily observations, not instantaneous readings.</strong> An observer reads the maximum and minimum thermometer at a fixed time each day — traditionally 7 AM, though some observe at other times — resets the thermometer, and records whatever accumulated in the gauge since the previous reading. This means a “daily” high temperature reading is the maximum over a roughly 24-hour period ending at the observation time, and a “daily” precipitation reading is the accumulation over that same period. This is fundamentally different from the way airport ASOS stations measure daily summaries, where the day runs midnight to midnight.</p>
+<p>This observation time offset matters enormously when comparing COOP data to ASOS data, when looking at events that span observation times, and when computing things like monthly totals that might not add up the way you expect. The IEM processes COOP data into its <strong>Climodat</strong> dataset, which applies quality control and attempts to handle some of these timing issues, but you should be aware that the raw COOP and the processed Climodat are two different things. The Climodat download is at <a href="https://mesonet.agron.iastate.edu/request/coop/fe.phtml">mesonet.agron.iastate.edu/request/coop/fe.phtml</a> (quality-controlled) and the raw COOP observations are at <a href="https://mesonet.agron.iastate.edu/request/coop/obs-fe.phtml">mesonet.agron.iastate.edu/request/coop/obs-fe.phtml</a>.</p>
+<p>The COOP network is also where you get access to the IEM’s <strong>daily normals and records</strong> — the period-of-record daily statistics that underpin most of the climatology tools. The extremes table at <a href="https://mesonet.agron.iastate.edu/COOP/extremes.php">mesonet.agron.iastate.edu/COOP/extremes.php</a> shows daily records going back as far as the station record allows, all labeled as unofficial in the IEM’s standard convention. The normals download at <a href="https://mesonet.agron.iastate.edu/COOP/dl/normals.phtml">mesonet.agron.iastate.edu/COOP/dl/normals.phtml</a> gives you the full 366-day normal climatology for any station, including average high, average low, average precipitation, record values, growing degree days, and solar radiation.</p>
+<p>Two COOP sub-tools deserve special mention. The <strong>freeze date tool</strong> at <a href="https://mesonet.agron.iastate.edu/COOP/freezing.php">mesonet.agron.iastate.edu/COOP/freezing.php</a> gives you the statistics of first and last freeze dates across stations — a question that comes up constantly in discussions of growing seasons, late-season snow events, and climate trends. The <strong>snow depth duration tool</strong> at <a href="https://mesonet.agron.iastate.edu/COOP/snowd_duration.phtml">mesonet.agron.iastate.edu/COOP/snowd_duration.phtml</a> shows, for a given date, how long snow cover typically persists — useful context when you are watching an early season snowfall and wondering whether it is likely to stick around.</p>
+<p>One thing to watch for in COOP data: <strong>gaps are common and are not always flagged.</strong> Observers miss days. Stations go inactive for months or years and then restart. Equipment changes. The longer the record, the more of this you will encounter. When you pull COOP data for a long period and compute statistics, always check the count of valid observations — the IEM reports this in the normals table as the “years” field — before drawing conclusions from stations with thin records in certain time periods.</p>
+</section>
+<section id="cocorahs-the-precipitation-dense-network" class="level2">
+<h2 class="anchored" data-anchor-id="cocorahs-the-precipitation-dense-network">CoCoRaHS: The Precipitation Dense Network</h2>
+<p>The Community Collaborative Rain, Hail and Snow Network is the largest precipitation observing network in the United States by station count, and it is built almost entirely on volunteers with a standard gauge, a training module, and an internet connection. CoCoRaHS observers report daily precipitation, snow, and hail at a much finer spatial density than either ASOS or COOP — a typical metro area might have dozens of CoCoRaHS stations compared to one or two ASOS airports and a handful of COOP sites.</p>
+<p>The IEM’s CoCoRaHS page is at <a href="https://mesonet.agron.iastate.edu/cocorahs/">mesonet.agron.iastate.edu/cocorahs/</a>, with current observations at <a href="https://mesonet.agron.iastate.edu/cocorahs/current.phtml">mesonet.agron.iastate.edu/cocorahs/current.phtml</a> and an observation listing at <a href="https://mesonet.agron.iastate.edu/cocorahs/obs.phtml">mesonet.agron.iastate.edu/cocorahs/obs.phtml</a>.</p>
+<p>For precipitation research, CoCoRaHS data is most useful when you want to map the spatial distribution of a specific event — how much fell where during a particular storm, whether the radar QPE estimate was close to what gauges measured, how much a lake effect band produced along its axis versus a few miles off it. The IEM integrates CoCoRaHS into its precipitation maps and has it available in the daily summary download portal alongside ASOS and COOP data.</p>
+<p>The limitation is consistency. CoCoRaHS observer density varies dramatically by region, and individual observers join and leave the network constantly. A station with a 2012 start date might have had one observer from 2012 to 2018 and a completely different person since then. This is fine for event-specific analysis but makes CoCoRaHS difficult to use for long-term trend work.</p>
+</section>
+<section id="dcphads-rivers-reservoirs-and-remote-gauges" class="level2">
+<h2 class="anchored" data-anchor-id="dcphads-rivers-reservoirs-and-remote-gauges">DCP/HADS: Rivers, Reservoirs, and Remote Gauges</h2>
+<p>The GOES Data Collection Platforms — DCP — are a diverse collection of automated sensors that transmit data via GOES satellite. On the IEM, the DCP section at <a href="https://mesonet.agron.iastate.edu/DCP/">mesonet.agron.iastate.edu/DCP/</a> covers the Hydrometeorological Automated Data System (HADS) network, which is essentially the NWS’s aggregation of river gauges, reservoir sensors, snow depth sensors, and other remote automated observations from hundreds of different operating agencies.</p>
+<p>The data from DCP stations is encoded in the Standard Hydrometeorological Exchange Format — SHEF — a coding system that assigns two-letter physical element codes to each variable. River stage is <code>HP</code>. Streamflow is <code>QR</code>. Precipitation cumulative is <code>PC</code>. Air temperature is <code>TA</code>. When the IEM displays DCP data, it shows these SHEF codes alongside the values. If you are looking at a river gauge and wondering what <code>HP</code> means, that is your answer: height primary, the stage in feet or meters above a local datum.</p>
+<p>The most useful DCP tool for weather hobbyists is the <strong>interactive current map</strong> at <a href="https://mesonet.agron.iastate.edu/DCP/map.php">mesonet.agron.iastate.edu/DCP/map.php</a>, which lets you select a SHEF code and see the current value at every DCP station that reports that variable. Selecting <code>HP</code> gives you a map of current river stage across the network — a quick way to assess which rivers are elevated in your region during or after a heavy rain event.</p>
+<p>The DCP section also has a “tomb” page at <a href="https://mesonet.agron.iastate.edu/DCP/tomb.phtml">mesonet.agron.iastate.edu/DCP/tomb.phtml</a> — a list of NWSLI identifiers that the IEM has received data for but cannot identify because they do not appear in the NWS Location Identifier database. This is a data quality artifact, not a crisis, but it is the kind of honest transparency about data limitations that characterizes the IEM throughout.</p>
+</section>
+<section id="rwis-roadway-weather-and-pavement-sensors" class="level2">
+<h2 class="anchored" data-anchor-id="rwis-roadway-weather-and-pavement-sensors">RWIS: Roadway Weather and Pavement Sensors</h2>
+<p>Roadway Weather Information Systems (RWIS) are operated by state departments of transportation to support winter road maintenance decisions. They measure not just standard atmospheric variables but pavement-specific sensors: pavement surface temperature, subsurface temperature, pavement condition (dry, wet, ice, snow), and sometimes chemical sensors for detecting ice-melting agents.</p>
+<p>The IEM’s RWIS mainpage is at <a href="https://mesonet.agron.iastate.edu/RWIS/">mesonet.agron.iastate.edu/RWIS/</a>, with current observations at <a href="https://mesonet.agron.iastate.edu/RWIS/current.phtml">mesonet.agron.iastate.edu/RWIS/current.phtml</a> and road camera feeds at <a href="https://mesonet.agron.iastate.edu/RWIS/camera.phtml">mesonet.agron.iastate.edu/RWIS/camera.phtml</a>.</p>
+<p>For weather enthusiasts, RWIS is most useful in two situations. First, during winter weather events, RWIS pavement temperature data tells you something that no atmospheric sensor can: whether the road surface is actually at or below freezing, which is what determines whether precipitation falls as rain or accumulates as ice. A 34°F air temperature with a 29°F pavement is a very different scenario from 34°F air over a 36°F pavement. Second, RWIS stations often fill geographic gaps in the ASOS network — they are typically sited on highways in areas between airports, so they can give you surface temperature and wind readings in locations that would otherwise have no automated coverage.</p>
+<p>The limitation is that RWIS stations were designed for road maintenance, not climatological research. Quality control is less rigorous than ASOS, sensors drift, and stations are sometimes moved when highway construction changes the relevant road segment. Use RWIS for current conditions and event analysis; do not build a long-term climatology from it.</p>
+</section>
+<section id="specialty-networks" class="level2">
+<h2 class="anchored" data-anchor-id="specialty-networks">Specialty Networks</h2>
+<p>Several other networks appear in the IEM’s menu and are worth knowing about even if you use them less frequently.</p>
+<p><strong>ISU Soil Moisture Network</strong> at <a href="https://mesonet.agron.iastate.edu/agclimate/">mesonet.agron.iastate.edu/agclimate/</a> is an Iowa-specific agricultural weather network operated by Iowa State University. Beyond the obvious agricultural applications, the soil moisture and temperature data from this network is genuinely interesting during transition-season events — it shows you whether soils are frozen or saturated, which affects how precipitation moves into rivers and whether spring warmth is penetrating the ground. The soil temperature maps that appear on the IEM homepage are generated from this network.</p>
+<p><strong>SCAN</strong> (Soil Climate Analysis Network) at <a href="https://mesonet.agron.iastate.edu/scan/">mesonet.agron.iastate.edu/scan/</a> is the USDA NRCS equivalent — a national network of automated stations at agricultural research sites measuring soil temperature and moisture at multiple depths, along with standard atmospheric variables. Coverage is thinner than ASOS but the data quality is high.</p>
+<p><strong>USCRN</strong> (US Climate Reference Network) at <a href="https://mesonet.agron.iastate.edu/uscrn/">mesonet.agron.iastate.edu/uscrn/</a> is NOAA’s gold-standard reference network, designed specifically to detect long-term climate trends without the site-change and urbanization issues that affect longer ASOS and COOP records. USCRN stations are in pristine, undisturbed locations, triple-redundant, and meticulously maintained. The network has been operational since the early 2000s and the data quality is exceptional. The downside is coverage — there are only about 130 stations across the contiguous US, so your nearest USCRN site may be 100 miles away.</p>
+<p><strong>CoCoRaHS</strong> was covered above. <strong>NLAE Flux</strong> at <a href="https://mesonet.agron.iastate.edu/nstl_flux/">mesonet.agron.iastate.edu/nstl_flux/</a> covers flux tower data from the National Laboratory for Agriculture and the Environment — specialized eddy covariance measurements of energy and carbon exchange that are not likely to be part of most weather hobbyists’ workflows. The <strong>Other</strong> network page at <a href="https://mesonet.agron.iastate.edu/other/">mesonet.agron.iastate.edu/other/</a> aggregates miscellaneous networks including TV station weather networks (KCCI SchoolNet, KELO WeatherNet, KIMT StormNet) and specialized institutional networks.</p>
+</section>
+<section id="station-metadata-and-the-network-table" class="level2">
+<h2 class="anchored" data-anchor-id="station-metadata-and-the-network-table">Station Metadata and the Network Table</h2>
+<p>Every station on the IEM has a page that shows its full metadata. You reach it either by clicking the station ID in a network table or by going to <a href="https://mesonet.agron.iastate.edu/sites/locate.php">mesonet.agron.iastate.edu/sites/locate.php</a> and searching. The station page shows coordinates, elevation, archive dates, network membership, and a set of attribute flags that tell you what data is available:</p>
+<ul>
+<li><code>HAS1MIN=1</code> — 1-minute ASOS data available</li>
+<li><code>HASTAF=1</code> — Terminal Aerodrome Forecasts (TAF) issued for this station</li>
+<li><code>HAS_PHOUR=1</code> — hourly precipitation bucket data available</li>
+<li><code>IS_AWOS=1</code> — this is an AWOS station, not ASOS</li>
+<li><code>GHCNH_ID</code> — the GHCN-Hourly identifier for cross-referencing with NCEI</li>
+<li><code>FLOOR</code> — the earliest reliable date for data from this station (overrides archive begin in some cases)</li>
+<li><code>SHEF_6HR_SRC</code> — which DCP gauge is used to supplement 6-hour precip data</li>
+</ul>
+<p>These attributes are not just metadata — they tell you what you can actually do with a station. Before building a long analysis pipeline around a specific ASOS station, pull its station page and confirm it has the coverage you need. The <code>FLOOR</code> attribute in particular is worth checking: some stations have archive dates that go back further than the data is actually reliable, and the FLOOR reflects the IEM’s judgment about where the trustworthy record begins.</p>
+<p>The Network Tables page also offers direct export of any network’s station list as a CSV or shapefile, which is useful when you want to do spatial analysis on a full network rather than looking up stations one at a time.</p>
+<hr>
+</section>
+<section id="key-urls-chapter-2" class="level2">
+<h2 class="anchored" data-anchor-id="key-urls-chapter-2">Key URLs — Chapter 2</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Page</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Station Locator</td>
+<td><a href="https://mesonet.agron.iastate.edu/sites/locate.php">mesonet.agron.iastate.edu/sites/locate.php</a></td>
+</tr>
+<tr class="even">
+<td>Network Tables</td>
+<td><a href="https://mesonet.agron.iastate.edu/sites/networks.php">mesonet.agron.iastate.edu/sites/networks.php</a></td>
+</tr>
+<tr class="odd">
+<td>ASOS/AWOS Mainpage</td>
+<td><a href="https://mesonet.agron.iastate.edu/ASOS/">mesonet.agron.iastate.edu/ASOS/</a></td>
+</tr>
+<tr class="even">
+<td>ASOS Current Conditions</td>
+<td><a href="https://mesonet.agron.iastate.edu/ASOS/current.phtml">mesonet.agron.iastate.edu/ASOS/current.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>ASOS 1-Minute Download</td>
+<td><a href="https://mesonet.agron.iastate.edu/request/asos/1min.phtml">mesonet.agron.iastate.edu/request/asos/1min.phtml</a></td>
+</tr>
+<tr class="even">
+<td>ASOS Monthly Precip Tables</td>
+<td><a href="https://mesonet.agron.iastate.edu/ASOS/reports/mon_prec.php">mesonet.agron.iastate.edu/ASOS/reports/mon_prec.php</a></td>
+</tr>
+<tr class="odd">
+<td>COOP Mainpage</td>
+<td><a href="https://mesonet.agron.iastate.edu/COOP/">mesonet.agron.iastate.edu/COOP/</a></td>
+</tr>
+<tr class="even">
+<td>COOP Daily Records/Extremes</td>
+<td><a href="https://mesonet.agron.iastate.edu/COOP/extremes.php">mesonet.agron.iastate.edu/COOP/extremes.php</a></td>
+</tr>
+<tr class="odd">
+<td>COOP Normals Download</td>
+<td><a href="https://mesonet.agron.iastate.edu/COOP/dl/normals.phtml">mesonet.agron.iastate.edu/COOP/dl/normals.phtml</a></td>
+</tr>
+<tr class="even">
+<td>COOP Freeze Date Statistics</td>
+<td><a href="https://mesonet.agron.iastate.edu/COOP/freezing.php">mesonet.agron.iastate.edu/COOP/freezing.php</a></td>
+</tr>
+<tr class="odd">
+<td>COOP Snow Depth Duration</td>
+<td><a href="https://mesonet.agron.iastate.edu/COOP/snowd_duration.phtml">mesonet.agron.iastate.edu/COOP/snowd_duration.phtml</a></td>
+</tr>
+<tr class="even">
+<td>COOP Hourly Precip (HPD)</td>
+<td><a href="https://mesonet.agron.iastate.edu/COOP/hpd.php">mesonet.agron.iastate.edu/COOP/hpd.php</a></td>
+</tr>
+<tr class="odd">
+<td>Climodat Download (QC’d)</td>
+<td><a href="https://mesonet.agron.iastate.edu/request/coop/fe.phtml">mesonet.agron.iastate.edu/request/coop/fe.phtml</a></td>
+</tr>
+<tr class="even">
+<td>COOP Raw Obs Download</td>
+<td><a href="https://mesonet.agron.iastate.edu/request/coop/obs-fe.phtml">mesonet.agron.iastate.edu/request/coop/obs-fe.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>CoCoRaHS Mainpage</td>
+<td><a href="https://mesonet.agron.iastate.edu/cocorahs/">mesonet.agron.iastate.edu/cocorahs/</a></td>
+</tr>
+<tr class="even">
+<td>CoCoRaHS Current Obs</td>
+<td><a href="https://mesonet.agron.iastate.edu/cocorahs/current.phtml">mesonet.agron.iastate.edu/cocorahs/current.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>DCP/HADS Mainpage</td>
+<td><a href="https://mesonet.agron.iastate.edu/DCP/">mesonet.agron.iastate.edu/DCP/</a></td>
+</tr>
+<tr class="even">
+<td>DCP Current Map (by SHEF code)</td>
+<td><a href="https://mesonet.agron.iastate.edu/DCP/map.php">mesonet.agron.iastate.edu/DCP/map.php</a></td>
+</tr>
+<tr class="odd">
+<td>DCP Tomb (unknown station IDs)</td>
+<td><a href="https://mesonet.agron.iastate.edu/DCP/tomb.phtml">mesonet.agron.iastate.edu/DCP/tomb.phtml</a></td>
+</tr>
+<tr class="even">
+<td>RWIS Mainpage</td>
+<td><a href="https://mesonet.agron.iastate.edu/RWIS/">mesonet.agron.iastate.edu/RWIS/</a></td>
+</tr>
+<tr class="odd">
+<td>RWIS Current Conditions</td>
+<td><a href="https://mesonet.agron.iastate.edu/RWIS/current.phtml">mesonet.agron.iastate.edu/RWIS/current.phtml</a></td>
+</tr>
+<tr class="even">
+<td>RWIS Road Cameras</td>
+<td><a href="https://mesonet.agron.iastate.edu/RWIS/camera.phtml">mesonet.agron.iastate.edu/RWIS/camera.phtml</a></td>
+</tr>
+<tr class="odd">
+<td>ISU Soil Moisture Network</td>
+<td><a href="https://mesonet.agron.iastate.edu/agclimate/">mesonet.agron.iastate.edu/agclimate/</a></td>
+</tr>
+<tr class="even">
+<td>SCAN Network</td>
+<td><a href="https://mesonet.agron.iastate.edu/scan/">mesonet.agron.iastate.edu/scan/</a></td>
+</tr>
+<tr class="odd">
+<td>USCRN Network</td>
+<td><a href="https://mesonet.agron.iastate.edu/uscrn/">mesonet.agron.iastate.edu/uscrn/</a></td>
+</tr>
+<tr class="even">
+<td>Other Networks</td>
+<td><a href="https://mesonet.agron.iastate.edu/other/">mesonet.agron.iastate.edu/other/</a></td>
+</tr>
+</tbody>
+</table>
+<hr>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./what-is-the-iem.html" class="pagination-link" aria-label="Chapter 1 — What Is the IEM?">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1 — What Is the IEM?</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./current-conditions.html" class="pagination-link" aria-label="Chapter 3 — Current Conditions: What's Happening Right Now">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 3 — Current Conditions: What’s Happening Right Now</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><em>Mastering the Mesonet</em> by Jonathan Sailor</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
